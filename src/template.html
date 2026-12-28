@@ -1,0 +1,605 @@
+<meta charset="utf-8">
+<title>極媽光屬單人攻略</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: hero → sticky chapter nav → overview / cautions / roster / boss-move codex (cards) / per-turn timeline (rail + chips) / Q&A / glossary. Night-indigo ground, light-element gold, route colours red/blue, per-character chip colours. */
+:root{
+  --bg:#eef1f7; --surface:#ffffff; --surface2:#e4e9f2; --fg:#151b2b; --muted:#5b6478; --line:#cfd6e3;
+  --gold:#a0751a; --gold-ink:#6d4d08; --gold-soft:#f5e9c7; --red:#b83a3a; --red-soft:#f7dcdc; --blue:#2b5fb8; --blue-soft:#dbe6f8;
+  --violet:#6a4ea8; --violet-soft:#e8e1f6; --green:#2c7b4e; --green-soft:#d9eee0;
+  --c-main:#b8891f; --c-uni:#2d8fd6; --c-rosa:#7b57c9; --c-vaj:#e07b2a; --c-kou:#1f9c8c; --c-zoe:#d1588f; --c-mak:#5e9a2e; --c-mkr:#c9a800; --c-sum:#3b6fd1; --c-fc:#c43d3d; --c-heal:#2c8a5a;
+  --display:"LXGW WenKai TC","Noto Serif TC",serif; --body:"Noto Sans TC","Noto Sans JP",system-ui,sans-serif;
+  --r:14px; --shadow:0 1px 2px rgba(10,16,40,.06),0 8px 24px -12px rgba(10,16,40,.18);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0c1120; --surface:#141a2c; --surface2:#1e2640; --fg:#e9ecf4; --muted:#98a2ba; --line:#2a3350;
+  --gold:#e6bc55; --gold-ink:#f3d990; --gold-soft:#3a3016; --red:#f07b7b; --red-soft:#3e1d1f; --blue:#7fabf2; --blue-soft:#1a2a4a;
+  --violet:#b79dfa; --violet-soft:#2b2346; --green:#7fd19f; --green-soft:#17331f;
+  --c-main:#e6bc55; --c-uni:#7ec8ff; --c-rosa:#b79dfa; --c-vaj:#ff9d4d; --c-kou:#4fd0bd; --c-zoe:#ff8fc0; --c-mak:#9bd65a; --c-mkr:#ffd84a; --c-sum:#8fb3ff; --c-fc:#ff7b7b; --c-heal:#6fd49a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0c1120; --surface:#141a2c; --surface2:#1e2640; --fg:#e9ecf4; --muted:#98a2ba; --line:#2a3350;
+  --gold:#e6bc55; --gold-ink:#f3d990; --gold-soft:#3a3016; --red:#f07b7b; --red-soft:#3e1d1f; --blue:#7fabf2; --blue-soft:#1a2a4a;
+  --violet:#b79dfa; --violet-soft:#2b2346; --green:#7fd19f; --green-soft:#17331f;
+  --c-main:#e6bc55; --c-uni:#7ec8ff; --c-rosa:#b79dfa; --c-vaj:#ff9d4d; --c-kou:#4fd0bd; --c-zoe:#ff8fc0; --c-mak:#9bd65a; --c-mkr:#ffd84a; --c-sum:#8fb3ff; --c-fc:#ff7b7b; --c-heal:#6fd49a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7); color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.7;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--blue)} p{margin:0 0 10px;max-width:74ch}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.25;margin:0;font-weight:700}
+h2{font-size:1.75rem;margin-block:52px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2::before{content:"";width:10px;height:28px;border-radius:3px;background:linear-gradient(var(--gold),var(--gold-ink))}
+h2 small{font-family:var(--body);font-size:.85rem;color:var(--muted);font-weight:400}
+h3{font-size:1.2rem;margin-block:22px 10px;color:var(--gold-ink)}
+.lede{color:var(--muted);margin-bottom:16px}
+.wrap{max-width:1180px;margin:0 auto}
+.jp{font-family:"Noto Sans JP",var(--body)} .num{font-variant-numeric:tabular-nums}
+ul.tight{margin:0 0 8px;padding-left:1.2em} ul.tight li{margin-bottom:5px}
+/* hero */
+.hero{position:relative;padding:34px 0 10px;overflow:hidden;margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.hero::before{content:"";position:absolute;inset:-40px -40px auto -40px;height:360px;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 80% at 20% 0%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%),radial-gradient(40% 60% at 90% 10%,color-mix(in srgb,var(--violet) 18%,transparent),transparent 70%)}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);margin-top:6px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--muted);margin-top:8px;max-width:80ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.fact::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold)}
+.fact.red::after{background:var(--red)} .fact.blue::after{background:var(--blue)}
+.fact b{display:block;font-size:1.55rem;font-family:var(--display);line-height:1.1} .fact span{color:var(--muted);font-size:.8rem;display:block;margin-top:4px}
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:18px calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+nav.top ul{list-style:none;margin:0 auto;padding:0;display:flex;gap:2px;overflow-x:auto;max-width:1180px;scrollbar-width:none}
+nav.top a{display:block;padding:12px 13px;white-space:nowrap;color:var(--fg);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;font-size:.92rem}
+nav.top a:hover,nav.top a:focus-visible{border-bottom-color:var(--gold);outline:none;color:var(--gold-ink)}
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap;line-height:1.6}
+.pill.red{background:var(--red-soft);color:var(--red)} .pill.blue{background:var(--blue-soft);color:var(--blue)}
+.pill.gold{background:var(--gold-soft);color:var(--gold-ink)} .pill.violet{background:var(--violet-soft);color:var(--violet)}
+.pill.green{background:var(--green-soft);color:var(--green)} .pill.gray{background:var(--surface2);color:var(--muted)}
+/* cycle steps */
+.cycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;counter-reset:c}
+.cycle .st{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 14px 58px;position:relative;box-shadow:var(--shadow);min-width:0}
+.cycle .st::before{counter-increment:c;content:counter(c);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1200;font-family:var(--display);font-weight:700;display:grid;place-items:center}
+.cycle .st b{display:block;font-family:var(--display);font-size:1.08rem;margin-bottom:4px}
+.cycle .st p{font-size:.9rem;color:var(--muted);margin:0}
+/* cautions */
+.caut{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.caut .c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);display:grid;grid-template-columns:40px 1fr;gap:12px;min-width:0}
+.caut .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:var(--gold-soft);color:var(--gold-ink)}
+.caut .c b{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:2px} .caut .c p{font-size:.9rem;margin:0}
+/* roster */
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.member{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0;box-shadow:var(--shadow);border-top:4px solid var(--c)}
+.member .hd{display:flex;gap:10px;align-items:center}
+.member .av{width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:1.2rem;font-weight:700;flex:none;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.member .nm{font-family:var(--display);font-size:1.12rem;line-height:1.2} .member .role{font-size:.78rem;color:var(--muted);margin-top:2px}
+.member .af{font-size:.82rem;color:var(--muted);margin:8px 0 6px;padding:6px 8px;background:var(--surface2);border-radius:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:.8rem;padding:3px 9px;border-radius:8px;background:var(--surface2);border-left:3px solid var(--c)}
+.member ul{margin:6px 0 0;padding-left:1.1em;font-size:.86rem} .member li{margin-bottom:3px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:var(--surface2);font-weight:700;white-space:nowrap}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+.tscroll table{min-width:640px}
+/* controls + codex */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.seg button{background:transparent;color:var(--fg);border:0;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1a1200}
+.seg button.r[aria-pressed="true"]{background:var(--red);color:#fff} .seg button.b[aria-pressed="true"]{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:.9rem}
+input[type=search]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);min-width:220px}
+.ogroup{margin-top:18px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ocard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--gold);min-width:0}
+.ocard.r赤{border-top-color:var(--red)} .ocard.r青{border-top-color:var(--blue)}
+.ocard .oh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ocard .on{font-family:var(--display);font-size:1.2rem;line-height:1.25}
+.ocard .row{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:.88rem;align-items:start}
+.ocard .row i{font-style:normal;color:var(--gold);font-weight:700;text-align:center}
+.ocard .row.how{background:var(--surface2);border-radius:8px;padding:6px 8px;margin-top:2px}
+.v{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.v-解{background:var(--green-soft);color:var(--green)} .v-不解{background:var(--red-soft);color:var(--red)} .v-承受{background:var(--gold-soft);color:var(--gold-ink)}
+.v-中斷,.v-解／中斷,.v-解／承受{background:var(--violet-soft);color:var(--violet)} .v-未出現{background:var(--surface2);color:var(--muted)} .v-說明{background:var(--blue-soft);color:var(--blue)}
+/* timeline */
+.pband{margin:30px 0 14px;padding:14px 18px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 16%,var(--surface)),var(--surface) 60%);box-shadow:var(--shadow)}
+.tl.blue .pband{background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 16%,var(--surface)),var(--surface) 60%)}
+.tl.red .pband{background:linear-gradient(120deg,color-mix(in srgb,var(--red) 14%,var(--surface)),var(--surface) 60%)}
+.pband .pt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.pband h3{margin:0;color:var(--fg);font-size:1.3rem}
+.pband .pm{font-size:.82rem;color:var(--muted)}
+.pband .pn{margin:8px 0 0;font-size:.9rem;padding-left:1.1em;text-indent:-1.1em;max-width:none}
+.pband .pn::before{content:"✎ ";color:var(--gold)}
+.turn{display:grid;grid-template-columns:76px 1fr;gap:12px;position:relative;padding:10px 0}
+.turn::before{content:"";position:absolute;left:37px;top:0;bottom:0;width:2px;background:var(--line);z-index:0}
+.turn .rail{text-align:center;position:relative;z-index:1}
+.tn{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--surface);border:2px solid var(--line);font-family:var(--display);font-size:1.1rem;font-weight:700;text-decoration:none;color:var(--fg);box-shadow:var(--shadow)}
+.tn:hover{border-color:var(--gold)}
+.turn.omen .tn{border-color:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 20%,transparent)}
+.turn.boss .tn{border-color:var(--violet);box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 20%,transparent)}
+.turn.shin .tn{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 20%,transparent)}
+.ts{display:block;font-size:.72rem;color:var(--muted);margin-top:4px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow);min-width:0}
+.tcard .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.hp{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem}
+.hpbar{height:7px;width:110px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.hpbar i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,var(--red),var(--gold));border-radius:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:9px;font-size:.84rem;font-weight:700;line-height:1.5}
+.badge.gold{background:var(--gold-soft);color:var(--gold-ink)} .badge.violet{background:var(--violet-soft);color:var(--violet)} .badge.red{background:var(--red-soft);color:var(--red)} .badge.gray{background:var(--surface2);color:var(--muted);font-weight:500}
+.guard{display:inline-flex;gap:3px;align-items:center;font-size:.72rem;color:var(--muted);margin-left:auto}
+.guard i{display:inline-grid;place-items:center;width:22px;height:20px;border-radius:5px;border:1px solid var(--line);font-style:normal;font-size:.7rem;color:var(--muted)}
+.guard i.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0;padding:0}
+.steps li{position:relative;padding:4px 10px;border-radius:9px;font-size:.88rem;background:var(--surface2);border-left:3px solid var(--muted);min-width:0}
+.steps li+li::before{content:"";position:absolute;left:-12px;top:50%;width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-55%) rotate(45deg);opacity:.7}
+.steps .s-main{border-left-color:var(--c-main)} .steps .s-uni{border-left-color:var(--c-uni)} .steps .s-rosa{border-left-color:var(--c-rosa)} .steps .s-vaj{border-left-color:var(--c-vaj)}
+.steps .s-kou{border-left-color:var(--c-kou)} .steps .s-zoe{border-left-color:var(--c-zoe)} .steps .s-mak{border-left-color:var(--c-mak)} .steps .s-mkr{border-left-color:var(--c-mkr)}
+.steps .s-sum{border-left-color:var(--c-sum)} .steps .s-fc{border-left-color:var(--c-fc);font-weight:700} .steps .s-heal{border-left-color:var(--c-heal)}
+.steps .s-atk{background:var(--fg);color:var(--bg);border-left-color:var(--fg);font-weight:700}
+.steps .s-stamp{border-style:dashed}
+.tnote{margin:10px 0 0;font-size:.86rem;color:var(--muted);padding-left:1.2em;text-indent:-1.2em;max-width:none}
+.tnote::before{content:"※ ";color:var(--gold)} .tnote b{color:var(--fg)}
+.keyl{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--muted);align-items:center;margin:4px 0 10px}
+.keyl i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+@media (max-width:720px){
+  .turn{grid-template-columns:58px 1fr;gap:8px} .turn::before{left:28px} .tn{width:46px;height:46px;font-size:1rem}
+  .hpbar{width:70px} .guard{margin-left:0}
+}
+/* qa */
+#qa details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px;box-shadow:var(--shadow)}
+#qa details summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+#qa details summary::before{content:"Q";flex:none;width:26px;height:26px;border-radius:8px;background:var(--gold);color:#1a1200;display:grid;place-items:center;font-family:var(--display)}
+#qa details[open] summary{border-bottom:1px solid var(--line)}
+#qa details p{padding:10px 0 12px;margin:0;max-width:none}
+.showjp .tm[data-jp]::after{content:"（" attr(data-jp) "）";font-size:.82em;color:var(--muted);font-family:"Noto Sans JP",var(--body);font-weight:400}
+.showjp .fact .tm[data-jp]::after,.showjp .member .av .tm::after,.showjp .tn .tm::after{content:none}
+.jpbar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.jpbar>*{pointer-events:auto}
+.jpbar label{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.85rem;box-shadow:var(--shadow);display:inline-flex;gap:6px;align-items:center}
+/* quick contingency panel (pure HTML details, works without JS) */
+.quick{position:relative}
+.quick>summary{list-style:none;cursor:pointer;background:var(--red);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;box-shadow:var(--shadow);display:inline-flex;gap:8px;align-items:center;border:2px solid transparent}
+.quick>summary::-webkit-details-marker{display:none}
+.quick[open]>summary{border-color:var(--gold)}
+.quick .qp{position:absolute;left:0;bottom:calc(100% + 8px);width:min(92vw,560px);max-height:min(70vh,640px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 40px -10px rgba(0,0,0,.45);padding:10px 12px}
+.quick .qp h4{font-family:var(--display);font-size:1.05rem;margin:4px 0 8px;color:var(--gold-ink)}
+.quick .qp .hint{font-size:.78rem;color:var(--muted);margin:0 0 8px}
+.qs{border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--bg);padding:0 10px}
+.qs>summary{cursor:pointer;list-style:none;padding:9px 0;font-weight:700;display:flex;gap:8px;align-items:center;font-size:.92rem}
+.qs>summary::-webkit-details-marker{display:none}
+.qs>summary::before{content:"▸";color:var(--gold);width:1em} .qs[open]>summary::before{content:"▾"}
+.qs .sg{font-size:.8rem;color:var(--muted);font-weight:400;margin-left:auto}
+.qs .do{padding:0 0 10px;font-size:.9rem}
+.qs .do ol{margin:4px 0 6px;padding-left:1.3em} .qs .do li{margin-bottom:3px}
+.qs .do .ex{font-size:.8rem;color:var(--muted)} .qs .do .ex a{margin-right:8px}
+.turn:target .tcard{outline:2px solid var(--gold);outline-offset:2px}
+.turn:target .tn{border-color:var(--gold);background:var(--gold-soft)}
+.pband .pw{margin:6px 0 0;font-size:.88rem;padding:6px 10px;border-radius:8px;background:var(--red-soft);color:var(--fg);max-width:none}
+.pband .pw::before{content:"⚠ ";color:var(--red);font-weight:700}
+.turn .tw{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:8px;font-size:.78rem;font-weight:700;background:var(--red-soft);color:var(--red)}
+footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">碧藍幻想 ／ 維薩西婭・創世（極媽）</div>
+  <h1>極媽 <em>光屬單人</em>攻略<br>ibuki 團扇編成・逐 T 操作表</h1>
+  <p class="sub">整理自 ibuki 的影片「<span class="raw">ヴェルサシア光ソロ 妥協なし編成 赤ルート・青ルート(スマホ単窓操作)</span>」（2026-10-15）：影片 3374 秒每秒一格全部讀取、50 則留言問答，加上 gamewith／<span class="raw">神ゲー攻略</span>／note／巴哈 的極媽機制與光屬 solo 資料。紅・藍兩條路線都附每回合操作與每階段注意事項。</p>
+  <div class="facts">
+    <div class="fact red"><b class="num">25:39</b><span>紅路線 討伐時間（73 T）</span></div>
+    <div class="fact blue"><b class="num">27:34</b><span>藍路線 討伐時間（78 T，作者自錄最佳 27:27）</span></div>
+    <div class="fact"><b>主／ロザミア／ユニ／ヴァジラ</b><span>最終前排（開幕刻意落 コウ・ゾーイ・マキラ）</span></div>
+    <div class="fact"><b>ヴァイキング</b><span>主人公職業：ノルデン・ハル＋ヨムスボルグ 循環</span></div>
+    <div class="fact"><b>不換人・不躺</b><span>解不掉的只有「奧義／ダメアビ系」預兆</span></div>
+  </div>
+</header>
+
+<nav class="top" aria-label="章節"><ul>
+  <li><a href="#overview">總覽</a></li><li><a href="#caution">注意事項</a></li><li><a href="#party">編成</a></li><li><a href="#codex">極媽特動</a></li>
+  <li><a href="#turns">逐 T 操作</a></li><li><a href="#nga">NGA 對照</a></li><li><a href="#qa">留言精華</a></li><li><a href="#glossary">譯名</a></li><li><a href="#src">來源</a></li>
+</ul></nav>
+
+<section id="overview">
+<h2>總覽 <small>這套在幹嘛</small></h2>
+<p class="lede">T11 以後的每一回合幾乎都是下面四步的排列組合；看懂這個循環，逐 T 表就只是在標注「這回合多按了什麼來解預兆」。</p>
+<div class="cycle">
+  <div class="st"><b>奇數 T：ヨム 三連</b><p>主2 ヨムスボルグ（全體 buff 延長＋隨機 2 buff）→ ユニ2 シーズ・ザ・デイ 指向主人公（技能全部重置、同技可連按 2 次）→ 再按 2 次 ヨムスボルグ。把 コウ 死前留下的奧義 buff、ユニ4 調停の願い、狐之庇傘 的自動復活全部續命。</p></div>
+  <div class="st"><b>偶數 T：ユニ1 回氣</b><p>ユニ1 リヴァイタライズ：全員奧義槽＋回血＋いとし子の願い +1 → 攻撃。いとし子 存到 7 就能再開 シーズ。</p></div>
+  <div class="st"><b>弱體系預兆</b><p>ロザミア 砕鎧符・肆重＋（攻防DOWN 累積 ×2＝4 個弱體）、主3／主4 トレジャーハントIII／II（＝弱体アビリティ 2 回）、ヴァジラ 腕白小犬＋。</p></div>
+  <div class="st"><b>hit／FC／傷害系預兆</b><p>ヴァジラ 戌躍甘撒（攻撃回数増加）、FC（光屬 FC 名稱 フェイタルグロウ，225 万固定）、クイック召喚 ゼウス、トリプルゼロ 表／裏、神撃 2 周目的 DC 左。</p></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="card">
+<h3 style="margin-top:0">奧義 ON 全程不關</h3>
+<p>主與 ユニ 幾乎每回合 2 連奧義（コウ3 狐之庇傘＋ゾーイ／マキラ 遺留 buff），奧義系預兆（奥義5回／6回、1 億、800 万×3、600 万×N）全靠這個。奧義打不到 800 万就是這套的火力門檻。</p>
+<h3>兩條路線差在哪</h3>
+<ul class="tight">
+<li><span class="pill red">赤</span> 前半火力高、時間寬裕；80%～50% 的 CT 技 天蓋（奧義系）<b>放棄不解</b>靠 バリア 吃，輪廻（50hit＋弱体12）普攻＋奧義就過。70% 的 天蓋 奥義5回 同樣不解。</li>
+<li><span class="pill blue">青</span> 再生の神意期間傷害較難打；CT 技 身光（弱体15＋TA4）與 無常（ディスペル5＋200万7hit）影片中<b>全部不解</b>直接攻擊；70% 三連則全部解掉。</li>
+<li>G50 以後兩條路線相同：天蓋→トレハンII＋III、無常→砕鎧符＋奧義、浄土→FC。作者建議<b>第一次挑戰走紅路線</b>（時間較寬裕）。</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin-top:0">影片與公開行動表不同之處</h3>
+<p>影片中 90% 三連只出現「99,999,999ダメ → 奥義6回」兩段，第三段 黄泉（FC＋80hit）沒有出現；赤ルート 70% 也只出現第一段 天蓋（奥義5回）。原因不明（可能與 solo／トライアルモード 或解除方式有關），表中照實記錄。</p>
+<h3>精確度</h3>
+<p>手機單窗錄影數字很小，敵 HP% 可能有 ±1 誤差；作者每回合按攻擊後立刻重整，敵方特技演出大多沒拍到，「不解／承受」是依下一回合無人掉血推定。防禦與技能順序以畫面按鈕狀態與技能橫幅為準。</p>
+</div>
+</div>
+</section>
+
+<section id="caution">
+<h2>注意事項 <small>作者留言＋影片觀察，先看這裡再開打</small></h2>
+<div class="caut">
+<div class="c"><div class="ic">⚖</div><div><b>開幕靠「最大HP比例傷害」落角色</b><p>破壊の試練 期間每 T 結束吃最大HP比例傷害，與 ガード 無關，HP 越高越容易死。要落的 コウ／ゾーイ／マキラ 不能堆 HP（留言者把 ゾーイ 防御覺醒改連撃、拿掉主人公「味方全体HP」LB 才落得掉）；要活的 ユニ 則 HP 低、不堆回復。</p></div></div>
+<div class="c"><div class="ic">✚</div><div><b>150hit／奥義10 不能提早解</b><p>提早一回合解掉＝hit 太多。增加主人公與 ユニ 以外角色的 ガード；主與 ユニ 奧義的 hit 數固定，記下來每回微調；可以多開 ガード 再用 マコラ4（脱兎之如）或 トリゼロ 補。</p></div></div>
+<div class="c"><div class="ic">✕</div><div><b>奧義／ダメアビ 系預兆一律放棄</b><p>赤 天蓋（奥義5＋ダメアビ3）、70% 天蓋 奥義5回、青 身光／無常 都不解，用 ゼウス 的 5000 バリア 與 ロザミア／ヴァジラ 的回避吃。作者：幾乎全解，解不掉的只有奧義／ダメアビ系。</p></div></div>
+<div class="c"><div class="ic">♥</div><div><b>いとし子の願い 的節奏</b><p>進神撃前要 9～10 層、ヨムスボルグ 可用。層數不對時：在 いとし子6 用 ヨム 那 T 刻意多按 ユニ1，下一 T 按 ユニ2，再 2T 後以 7 層用 ヨム（藍路線 T15 就是這個調整）。HP 20% 以下 ユニ2 基本溫存。</p></div></div>
+<div class="c"><div class="ic">⏳</div><div><b>進 G100 前的 buff 檢查</b><p>浄土 那 T コウ 的奧義 buff 剩 7T 以上就不必再延長（太省 ユニ2 反而會讓 buff 斷掉）。G100 浄土 不可解：主／ユニ／ヴァジラ 開 ガード，ロザミア 不開。</p></div></div>
+<div class="c"><div class="ic">⚡</div><div><b>神撃區間的資源分配</b><p>ヴァジラ3（戌躍甘撒）1 周目用 2 次、2 周目 3 次；DC 左 留給 600万×10；FC 每隔一回合可用。600万×10 用 DC 左＋ゼウス 還失敗＝主或 ユニ 奧義沒到 600 万，先檢查 buff 是否斷了。</p></div></div>
+<div class="c"><div class="ic">⛨</div><div><b>連續 FC 預兆時的保險</b><p>浄土（ディスペル5＋FC1）連續出現而 FC 還在冷卻時，召喚 トリプルゼロ 裏（パラダイス・ロスト）直接中斷預兆（藍 T61）；DC 不要在這裡用掉。</p></div></div>
+<div class="c"><div class="ic">⚙</div><div><b>速度與替代編成</b><p>不多按技能、不多召喚、奧義硬直以外不停手。有破壊武器時 hit 數足夠、不需 トール，改把 トリゼロ 放前排；solo 用 神奥 比 神撃 編成自由度高；無 フェアプリ／クリゾーイ／破壊武器 也可通關（作者舊影片）。</p></div></div>
+</div>
+</section>
+
+<section id="party">
+<h2>編成 <small>影片結尾神器頁逐字轉錄</small></h2>
+<p class="lede">主人公 <b>ヴァイキング</b>（Lv20、得意武器 剣／斧、HP 17266、攻撃力 119623）。ジョブLB：アビダメ／アビ上限／奥義ダメ／光攻／TA／ダメ上限／CB 上限 全振，HP 系全部不振（開幕靠比例傷害控血）。</p>
+<div class="roster">
+<div class="member" style="--c:var(--c-main)"><div class="hd"><div class="av">主</div><div><div class="nm">ジータ・ヴァイキング</div><div class="role">1st・全程存活</div></div></div>
+<div class="chips"><span>①ノルデン・ハル</span><span>②EX ヨムスボルグ</span><span>③EX トレジャーハントIII</span><span>④EX トレジャーハントII</span></div>
+<ul><li>ノルデン・ハル：全體通常攻撃ダメUP、剣裝備時自身確定TA。ヨムスボルグ：全體強化效果延長 1T＋隨機 2 個強化（實測 CD 5）。寶藏尋獵兩發＝「弱体アビリティ 2 回」。</li></ul></div>
+<div class="member" style="--c:var(--c-kou)"><div class="hd"><div class="av">蔻</div><div><div class="nm">コウ（光）</div><div class="role">2nd・T4 陣亡（刻意）</div></div></div>
+<div class="af">Lv80 防御覺醒 ・ AF 金華香炉 Lv1：弱体耐性7.2%／クリ13.2%／通常攻撃与ダメ+10400／開戰時消耗最大HP20%，3T 後ダメ上限UP10%</div>
+<div class="chips"><span>玖之舞・待宵月＋</span><span>狐之庇傘</span></div>
+<ul><li>T4 放完 狐之庇傘（前後的主・ユニ 奧義即時、奧義 2 回、自動復活）就陣亡；LB 振 HP★3／TA／光攻／奧義。</li></ul></div>
+<div class="member" style="--c:var(--c-uni)"><div class="hd"><div class="av">尤</div><div><div class="nm">ユニ（リミテッド）</div><div class="role">3rd・全程存活（核心）</div></div></div>
+<div class="af">Lv80 攻撃覺醒 +300 ・ AF サント・ローブ Lv5：有利属性軽減5.2%／アビダメ14.4%／奥義ダメ上限12.3%／未攻擊時隨機強化 2 個</div>
+<div class="chips"><span>①リヴァイタライズ</span><span>②シーズ・ザ・デイ（いとし子 7）</span><span>③ヴィズ・ヴォロンタティス</span><span>④ポルタ・プラーナ（いとし子 10）</span></div>
+<ul><li>奧義 インノートム・ユニバース＋ 會觸發 ①。④ 調停の願い：光屬永續 攻防／DA100%／TA30%／上限10%／技能 CT −1。LB：攻撃★9、HP★7、光攻、奧義、サポアビ★3；EX 回復性能+30%。</li></ul></div>
+<div class="member" style="--c:var(--c-zoe)"><div class="hd"><div class="av">佐</div><div><div class="nm">クリスマスゾーイ</div><div class="role">4th・T7 陣亡（刻意）</div></div></div>
+<div class="af">Lv80 回復覺醒 ・ AF オミナス・トーテム Lv5：奥義ダメ15.6%／弱体耐性9.3%／戰鬥不能時全體隨機強化 4 個</div>
+<div class="chips"><span>サイレントウィッシュ</span><span>プリズムグレイス＋</span></div>
+<ul><li>T1・T7 放 サイレントウィッシュ（奧義性能／追加ダメ，2 次後擴及全體）；HP 調到 7～9T 內會被比例傷害打死。</li></ul></div>
+<div class="member" style="--c:var(--c-mak)"><div class="hd"><div class="av">蔻</div><div><div class="nm">マコラ</div><div class="role">Sub1・T5 上場 → T11 自退</div></div></div>
+<div class="af">Lv100 連撃覺醒 +300 ・ AF オミナス・ストーン Lv5：TA4.8%／奥義ダメ14.4%／アビ上限11.2%／未攻擊時隨機強化 5 個</div>
+<div class="chips"><span>花折実取＋</span><span>二兎追走＋</span><span>卯為転変</span><span>脱兎之如</span></div>
+<ul><li>T11 二兎追走＋→卯為転変（攻防DOWN）→ 脱兎之如 自己退場，換 ロザミア 上。</li></ul></div>
+<div class="member" style="--c:var(--c-mkr)"><div class="hd"><div class="av">琪</div><div><div class="nm">クリスマスマキラ</div><div class="role">Sub2・T8 上場 → T10 陣亡</div></div></div>
+<div class="af">Lv80 防御覺醒 +300 ・ AF オミナス・バングル Lv5：攻撃+1620／アビダメ18.6%／最大HP上昇・防御−70%／戰鬥不能時全體隨機強化 3 個</div>
+<div class="chips"><span>浮聖雪響＋（光慧）</span><span>飛鳥竜文（鳥神の鼓舞）</span></div>
+<ul><li>T10 放完 飛鳥竜文×2 後不開 ガード 讓她陣亡。</li></ul></div>
+<div class="member" style="--c:var(--c-vaj)"><div class="hd"><div class="av">瓦</div><div><div class="nm">ヴァジラ（ハロウィン）</div><div class="role">Sub3・T11 起 4th</div></div></div>
+<div class="af">Lv80 連撃覺醒 +300 ・ AF サント・ブーツ Lv5：防御8.8%／弱体成功率7.2%／アビ上限+31.2%（通常上限−20%、奥義上限−60%）／乱撃 2%</div>
+<div class="chips"><span>犬神戦舞＋</span><span>戌躍甘撒（hit 主力）</span><span>腕白小犬＋</span><span>奧義 奇想天外＋</span></div>
+<ul><li>戌躍甘撒：全體攻撃回数増加／与ダメ上昇回数増加／回避率UP，CD 長；神撃 1 周目用 2 次、2 周目 3 次。</li></ul></div>
+<div class="member" style="--c:var(--c-rosa)"><div class="hd"><div class="av">蘿</div><div><div class="nm">ロザミア（光）</div><div class="role">Sub4・T11 起 2nd</div></div></div>
+<div class="af">Lv100 連撃覺醒 ・ AF 金華羽飾 Lv5：アビダメ14.4%／弱体成功率9%／アビ上限14.8%／開戰時隨機強化 2 個</div>
+<div class="chips"><span>共鳴符＋（無敵／逆境／仮面の秘力）</span><span>陸踏符</span><span>転開符</span><span>砕鎧符・肆重＋（弱体 4）</span></div>
+<ul><li>奧義 操符剣術・晦冥閃（仮面の秘力／被ダメ減少）。LB 有振 背水★3、反射★3。G100 浄土 時不開 ガード 的就是她。</li></ul></div>
+<div class="member" style="--c:var(--c-heal)"><div class="hd"><div class="av">法</div><div><div class="nm">ファスティバ（バレンタイン）</div><div class="role">Sub5・不上場</div></div></div>
+<div class="af">回復覺醒 ・ AF サント・ブーツ Lv5：回避5.2%／HP+870／最大HP上昇・防御−70%／サブ時每 5T 給敵隨機弱體 1 個</div>
+<ul><li>純後排，靠 AF 第三技能從後排丟弱體。</li></ul></div>
+</div>
+<h3>武器・召喚</h3>
+<div class="grid2">
+<div class="card"><b>武器（影片畫面＋作者留言彙整，武器頁未在影片中逐一展示）</b><ul class="tight">
+<li>メイン：團扇皮膚的主武器（作者稱「団扇編成」）；格子內可辨：終末武器 Lv250 虚詐、極星剣（覚醒5）、破壊の標武器（第 3 技能 神撃）、ドラゴニックウェポン（無属性与ダメ）。</li>
+<li>作者留言補充：エフェス×2、バサラ刀、白耀剣×2、ハルモニア×2、バドラ斧、シーザー剣；結尾字幕：バドラ斧 換 バサラ刀＋破壊武器改 神奥，討伐回合數不變。</li></ul></div>
+<div class="card"><b>召喚石（以戰鬥中出現的召喚名稱確認）</b><ul class="tight">
+<li>メイン（クイック召喚）：ゼウス（套 ローズクイーン 皮膚，演出名「ローズパレス」）：全體 <b>バリア5000＋高揚</b>，全程四人身上的 5000 盾就是它。</li>
+<li>トリプルゼロ（表 アイン・ソフ・オウル：主人公即時奧義＋奧義再發動；裏 パラダイス・ロスト：中斷預兆）、ジ・オーダー・グランデ（ラストウィッシュ）、ゴッドガード・ブローディア（不可侵神域 100% カット）、另 1 顆影片中未召喚；サブ加護 2 顆（畫面推定 メタトロン／ルオー）。</li>
+<li>友召：ゼウス（天穿つ神罰の雷霆＋）。</li></ul></div>
+</div>
+</section>
+
+<section id="codex">
+<h2>極媽特動圖鑑 <small>每個預兆：條件・效果・這套怎麼處理</small></h2>
+<p class="lede">極媽＝維薩西婭・創世。無屬性 6 人 Multi，HP 約 165 億、30 分鐘、CT 2。機制速覽整理自 <a href="https://www.youtube.com/watch?v=8AGZsQ0rjWA" target="_blank" rel="noopener">sus翔「極媽機制試煉圖文講解」</a>（台灣用語：滿珠特動＝CT 技、血量特動＝HP 預兆、理超＝全滅、強解＝驅散、紅紅幫／藍藍幫＝赤／青）與 gamewith／<span class="raw">神ゲー攻略</span> 行動表。</p>
+<div class="caut" style="margin-bottom:18px">
+<div class="c"><div class="ic">⚑</div><div><b>紅藍分組與 DC 條</b><p>進場隨機 3＋3：<span class="pill red">赤 破壊</span>／<span class="pill blue">青 再生</span>，影響 80%～51% 的預兆與領域被動。DC（次元連鎖）條分組共用，解預兆就充能；100% 可放一次：<b>攻擊</b>＝8 次屬性傷害＋充滿 FC 條＋<b>當前預兆需求減半</b>／<b>防禦</b>＝無敵 1 回合＋固定減傷 3 回合＋弱體縮短 5 回合。G100 前未解的預兆會倒扣 DC。Solo 就是自己一個人用。</p></div></div>
+<div class="c"><div class="ic">◐</div><div><b>G 條（起源／創世條）</b><p>全車共用：每次攻擊行動 +0.5%，未解除預兆時額外 +1%，破壞的法燈或光背存在時每行動再 +1%，開幕試練期間每回合再 +1%。50% 與 100% 切型態；Solo 不用顧別人車速，但自己拖越多 T 進神撃時傷害越不夠。</p></div></div>
+<div class="c"><div class="ic">✚</div><div><b>開幕（100%～81%）</b><p>開場扣前排最大 HP 50%、不同屬性踢下場、全隊復活不可，附加 6 屬性法燈。試練＝10 回合內 10 次奧義＋150 hit；<b>只有這個開場預兆不能用強制中斷</b>（老7 FC、優尼3、000 裏）。解除前敵不攻擊，但每回合扣最大 HP 10%＋隨機 2 弱體。之後滿珠 2 選 1（10 弱體／50 hit），90% 三連：1 億 → 6 奧義 → 80hit＋FC。</p></div></div>
+<div class="c"><div class="ic">⚔</div><div><b>80%～51%：領域被動與他化自在</b><p><b>赤</b>：弱點屬性追擊、吃到超過 2 萬的單次傷害時角色 CD＋2；每回合要「6 回行動 或 5 個技能」＋「8000 萬傷害」。<b>青</b>：1T 弱體無效＋防禦大幅上升；每回合要「50 hit 或 6 奧義」＋「8000 萬傷害」。兩項都沒達成 → 敵獲得<b>他化自在</b>（天命眼＋破壞追擊），之後的預兆條件變嚴。51% 或 G50 進第二階段後領域消失。</p></div></div>
+<div class="c"><div class="ic">✦</div><div><b>G50 試煉淨土</b><p>多人要全員喊 HI 再解。解除條件 技傷 3000 萬＋奧義 3000 萬＋12 技（同一回合）。解除後敵獲得破壞的光背（全屬性 10% 減傷）＋6 屬性光背試煉＋增傷的 創世の一翼；解掉這階段的第一個滿珠就能除自己屬性的光背，之後要待機到全員解完。不解的話下一回合斬殺主角以外前排、後排上場，但敵不會有 創世の一翼（換人軸的玩法）。</p></div></div>
+<div class="c"><div class="ic">☸</div><div><b>G50～G100：六欲天 buff</b><p>每回合抽一個（同輪不重複）：手 四王天／尾 忉利天／眼 夜摩天／腳 兜率天／角 化楽天，沒解下回合升級（最多 Lv3）；<b>Lv2 時解掉可令敵破防</b>（下 T 不跳滿珠也不抽 buff）。腳有一層就二動 → 每回合跳滿珠；Lv3 殘留或當回合傷害不足 1 億 → 他化自在；抽過兩輪 → 永續高揚，每回合滿珠，凶多吉少。詳細條件見下方圖鑑。</p></div></div>
+<div class="c"><div class="ic">☠</div><div><b>G100～0%：神撃</b><p>任一屬性光背未解就到 G100 ＝ 強制全滅。G100 淨土無法解除，一定硬吃；之後敵 25% 全屬性減傷、再次 創世の一翼、15% 血盾解除。接著每回合隨機一個試煉（120 hit／15 弱體／1 億／6 驅散／600 萬×5），解不掉就全滅（個人），五個全解後需求翻倍（240／30／2 億／12／600 萬×10），直到被全滅為止。</p></div></div>
+<div class="c"><div class="ic">💬</div><div><b>多人時好用的日文（sus翔）</b><p>我想要接神盾：<span class="raw">ブローディア欲しい</span>／我要丟神盾：<span class="raw">ブローディア投げます</span>／等一下我想跑 T：<span class="raw">ちょっと待って、ターン回したいです</span>／我準備好了：<span class="raw">準備完了</span>／我想要衝能召喚：<span class="raw">ゲージ召喚石欲しい</span>。</p></div></div>
+</div>
+<h3>預兆逐一對照</h3>
+<div class="ctrl">
+  <div class="seg" role="group" aria-label="路線篩選"><button id="of-all" aria-pressed="true">全部</button><button class="r" id="of-red" aria-pressed="false">赤路線</button><button class="b" id="of-blue" aria-pressed="false">青路線</button></div>
+  <span class="keyl"><span class="v v-解">解</span><span class="v v-不解">不解</span><span class="v v-承受">承受</span><span class="v v-中斷">中斷</span><span class="v v-未出現">影片未出現</span><span class="v v-說明">機制說明</span></span>
+</div>
+<div id="codexbox"></div>
+</section>
+
+<section id="turns">
+<h2>逐 T 操作表 <small>點回合數字可跳到 YouTube 對應秒數</small></h2>
+<p class="lede">每一階段先讀「✎ 注意」，再看回合卡：上排是敵 HP、預兆與防禦（亮起＝該位置 ON），中間是這回合依序按的東西，最後是補充。操作順序依畫面上技能橫幅出現順序整理。</p>
+<h3>每回合只做三件事（猴子版）</h3>
+<div class="cycle" style="margin-bottom:18px">
+  <div class="st"><b>看單雙數</b><p>單數回合：主2 ヨムスボルグ → ユニ2 シーズ・ザ・デイ 點主角 → 再按兩次 ヨムスボルグ。雙數回合：ユニ1 リヴァイタライズ。愛子之願 不到 7 層就只按一次 ヨム。</p></div>
+  <div class="st"><b>看預兆的字，加按對應的鍵</b><p>「弱体」→ ロザミア 砕鎧符；「弱体アビリティ2回」→ 主3＋主4 トレハン；「フェイタルチェイン1回」→ 按 FC；「○○ヒット」→ ヴァジラ 戌躍甘撒＋普攻；「○億／○○万×N」→ 奧義 ON 直接打（神撃先按 FC）；「奥義N回／ダメアビN回」→ 放棄，讓 バリア 吃。</p></div>
+  <div class="st"><b>只盯三個數字</b><p>ユニ 身上的 いとし子の願い 層數（7 才能 シーズ、10 開 ポルタ・プラーナ）、主2 ヨムスボルグ 的 CD、快到 G100 時 コウ 留下的奧義 buff 剩幾回合（≥7 不用再延長）。其他 buff 只要 ヨム 每兩回合有在轉就一起續，不用看。</p></div>
+</div>
+<h3>突發狀況對策（劇本固定、骰子不固定）</h3>
+<div class="caut" style="margin-bottom:18px">
+<div class="c"><div class="ic">？</div><div><b>FC 是什麼</b><p>FC＝フェイタルチェイン（致命連鎖）。角色卡下方那條金色 FC 槽，靠奧義連鎖（チェインバースト）累積，滿了會寫「発動可能」，按下去全隊放一次合體技（光屬叫 フェイタルグロウ，固定 225 万傷害＋敵被ダメUP 30 回）。預兆寫「フェイタルチェイン1回」就是要你按它；按完歸 0，這套每回合約回 50%，所以<b>每隔一回合才能用一次</b>。</p></div></div>
+<div class="c"><div class="ic">⛨</div><div><b>連續 FC 預兆（最常翻車）</b><p>G50 以後的 浄土（ディスペル5＋FC1）可能連著出：上一回合剛按 FC，這回合槽只有 50%。對策順序：① 召喚 トリプルゼロ 裏（パラダイス・ロスト）直接中斷預兆（藍 T61 就是這樣）；② 000 也沒有就看能不能撐一回合不解（屏障還在、HP 滿），下回合 FC 回滿再解；③ DC 右（全體無效）是最後手段，盡量留給神撃。神撃區間 1 億／ディスペル6 都要 FC，所以 G100 前一回合不要把 FC 按掉。</p></div></div>
+<div class="c"><div class="ic">✚</div><div><b>開幕 hit 數提早打滿</b><p>TA 是機率，150hit 可能 T8 就滿，瑪琪拉還沒死。每回合看預兆剩餘 hit 數，比影片快就多開一個人的防禦（主角、ユニ 以外）；真的要微調用 マコラ4 脱兎之如 或 トリゼロ 的 hit 補。</p></div></div>
+<div class="c"><div class="ic">⚖</div><div><b>該死的沒死／不該死的太低</b><p>試練傷害是最大 HP 比例，活力煥然的回血又會被隨機「回復性能DOWN」影響。佐伊 T7 死不掉、瑪琪拉 T10 死不掉 → 那回合不要開他的防禦、不要補血；尤妮太低 → 多按一次 ユニ1 或用治癒藥水（影片 T6 就補了兩瓶）。根本解法是賽前調 HP（LB／覺醒類型／戒指）。</p></div></div>
+<div class="c"><div class="ic">◎</div><div><b>90% 撞歪</b><p>暴擊多時可能一回合從 92% 打到 88%，三連預兆的起點偏掉。91～92% 那回合只按攻擊、不開 ヨム 三連（影片 T16），讓 90% 在回合開頭乾淨觸發。</p></div></div>
+<div class="c"><div class="ic">♥</div><div><b>愛子之願 對不上拍</b><p>單數回合卻只有 5～6 層 → 這回合只按一次 ヨム（影片紅 T37、藍 T36），下一回合 ユニ1 補層，之後把 シーズ 往後挪一回合。進 G100 前要湊到 9～10 層：HP 20% 以下就不要再用 シーズ，改按 ユニ1 存層。</p></div></div>
+<div class="c"><div class="ic">⚡</div><div><b>奧義沒打到門檻</b><p>800万×3、600万×N 靠主角與 ユニ 的奧義，暴擊沒出就差一點。當回合補救：FC、快速召喚 宙斯 各算一下；都沒有就吃下去，下一回合 活力煥然 補血。常態性打不到 800 万＝裝備問題（留言：改 神奥、加 破壊武器）。</p></div></div>
+<div class="c"><div class="ic">☸</div><div><b>六欲天抽到「腳」或連續同一種 CT 技</b><p>兜率天（腳）讓 boss 二動，CT 技每回合都跳 → FC／砕鎧符 會來不及，優先在 Lv2 解掉它讓 boss 破防休一回合。天蓋連三次沒關係（トレハン CD 2 回合剛好接上）；無常連兩次 碎鎧符 接不上就直接打，屏障吃。</p></div></div>
+<div class="c"><div class="ic">☠</div><div><b>神撃順序不好</b><p>600万×10 來的時候 FC 剛用掉 → DC 左減半後剩 5 hit，要主角與 ユニ 四段奧義都 ≥600 万；弱体30 來的時候 碎鎧符 在冷卻 → 用 シーズ 點 ヴァジラ 連按兩次 腕白小犬。這就是為什麼進 G100 前要同時具備：愛子 9～10 層、ヨム 可用、FC 滿、DC 100%、戌躍甘撒 剩餘次數夠。</p></div></div>
+</div>
+<div class="keyl"><b>技能顏色：</b><span><i style="background:var(--c-main)"></i>主人公</span><span><i style="background:var(--c-uni)"></i>ユニ</span><span><i style="background:var(--c-rosa)"></i>ロザミア</span><span><i style="background:var(--c-vaj)"></i>ヴァジラ</span><span><i style="background:var(--c-kou)"></i>コウ</span><span><i style="background:var(--c-zoe)"></i>ゾーイ</span><span><i style="background:var(--c-mak)"></i>マコラ</span><span><i style="background:var(--c-mkr)"></i>マキラ</span><span><i style="background:var(--c-sum)"></i>召喚</span><span><i style="background:var(--c-fc)"></i>FC／DC</span><span><i style="background:var(--c-heal)"></i>回復</span><span><i style="background:var(--fg)"></i>攻擊</span></div>
+<div class="ctrl">
+  <div class="seg" role="group" aria-label="路線"><button class="r" id="btn-red" aria-pressed="true">赤路線（73 T）</button><button class="b" id="btn-blue" aria-pressed="false">青路線（78 T）</button></div>
+  <label class="chk"><input type="checkbox" id="only-omen"> 只看有預兆的回合</label>
+  <input type="search" id="q" placeholder="搜尋技能／關鍵字（例：寶藏尋獵、FC、召喚）" aria-label="搜尋">
+</div>
+<div id="ledger" class="tl red" aria-live="polite"></div>
+</section>
+
+<section id="nga">
+<h2>對照：NGA 虛詐萬聖狗 solo <small>wshzhu，2026-04-18 發、9 月更新，840 樓</small></h2>
+<p class="lede">同一個編成家族（終末虛詐＋ハロウィンヴァジラ，推特 @r_takamura 的配置），和 ibuki 的影片互為參照：開局多一種「延長佐伊」軸、循環有明確的層數公式、神撃 2 周目的資源分配不一樣。原文是簡體與大量黑話，這裡轉成本頁用語；對不準的黑話保留原文並加「＊」。來源：<a href="https://ngabbs.com/read.php?tid=46597937" target="_blank" rel="noopener">NGA 46597937</a>（需登入）。</p>
+<h3>黑話對照</h3>
+<div class="tscroll"><table><thead><tr><th>NGA</th><th>本頁</th><th>NGA</th><th>本頁</th></tr></thead><tbody>
+<tr><td>狗／狗1・2・3</td><td>ヴァジラ／腕白小犬・犬神戦舞・戌躍甘撒</td><td>蹲</td><td>開防禦（ガード）</td></tr>
+<tr><td>兔／兔4</td><td>マコラ／脱兎之如（換人）</td><td>掉寶・雙掉寶</td><td>トレジャーハントIII＋II</td></tr>
+<tr><td>符姐／符2・符4</td><td>ロザミア／砕鎧符・転開符</td><td>綠主uni</td><td>治癒藥水 給主角與 ユニ</td></tr>
+<tr><td>uni／uni1・2・4</td><td>ユニ／リヴァイタライズ・シーズ・ザ・デイ・ポルタ・プラーナ</td><td>大公・神盾・黑000</td><td>ジ・オーダー・グランデ・ゴブロ・トリプルゼロ 裏</td></tr>
+<tr><td>漢女</td><td>ファスティバ（バレンタイン）</td><td>媽武／神奧・神技・神撃</td><td>破壊の標／第 3 技能 竟極・越達・崩焉</td></tr>
+<tr><td>雞／雞1・雞3</td><td>マキラ／浮聖雪響・飛鳥竜文</td><td>高昂段</td><td>敵 高揚 階段（CT 技每回合跳）</td></tr>
+<tr><td>男娘／蔻</td><td>コウ</td><td>bk・卡手腳</td><td>破防／留四王天・兜率天到 Lv2 再解</td></tr>
+<tr><td>zoe・巫女</td><td>クリスマスゾーイ・光巫女＊（替代）</td><td>藍盾</td><td>AF 亡語效果凹出的固定減傷屏障</td></tr>
+<tr><td>主1／主2</td><td>ノルデン・ハル／ヨムスボルグ</td><td>15db・30db</td><td>弱体15回・30回</td></tr>
+<tr><td>光5w・弗雷・托</td><td>光屬增傷召喚＊（作者排序 光5w＞弗雷＞托）</td><td>錘子・白騎・狗刀・u武・路槍</td><td>武器黑話＊（鎚系／白耀劍／ヴァジラ刀／ユニ武器／ルシフェル銃）</td></tr>
+</tbody></table></div>
+<h3>開局：三種軸（原文 NGA 用語已轉換）</h3>
+<p>共通：沒特別寫就是 ユニ 按 1、奧義 ON。「出燈」＝解掉開幕法燈。NGA 的上場順序與 ibuki 不同：7T 用 マコラ4 脱兎之如 換人，佐伊陣亡後 マコラ 會再回到前排。</p>
+<div class="tscroll"><table><thead><tr><th>T</th><th>推薦：延長 佐伊 11T（9 月版）</th><th>延長 マキラ 11T</th><th>無破壊武器 13T</th></tr></thead><tbody>
+<tr><td>1</td><td>ゾーイ3、主1；防禦 主以外</td><td>同左</td><td>同左</td></tr>
+<tr><td>2</td><td>防禦 主以外</td><td>防禦 主以外</td><td>防禦 主以外</td></tr>
+<tr><td>3</td><td>防禦 主以外</td><td>防禦 コウ・ユニ</td><td>防禦 主以外</td></tr>
+<tr><td>4</td><td>コウ2・3、主2；防禦 コウ</td><td>コウ2・3、主2；防禦 コウ・ユニ</td><td>コウ2・3、主2；防禦 コウ・ゾーイ</td></tr>
+<tr><td>5</td><td>主1、マコラ2</td><td>主1、マコラ2</td><td>主1、マコラ2・4；防禦 マコラ・ゾーイ</td></tr>
+<tr><td>6</td><td>治癒藥水 主＋ユニ、ユニ2→主、主 2-1-1-2-2</td><td>同左</td><td>同左；防禦 マコラ</td></tr>
+<tr><td>7</td><td>ゾーイ1・3、マコラ4；防禦 マコラ（出燈、賣 ゾーイ）</td><td>ゾーイ1・3、マコラ4；防禦 マコラ</td><td>ゾーイ1・3；防禦 マコラ</td></tr>
+<tr><td>8</td><td>主2、ユニ2→主、主2・2、マキラ1、マキラ3→マコラ；防禦 マキラ 以外，血少先補藥</td><td>マキラ1、マキラ3→マコラ；防禦 マキラ 以外</td><td>主2、ユニ2、主2・2</td></tr>
+<tr><td>9</td><td>ゴブロ；防禦 マコラ</td><td>主2、ゴブロ；防禦 主・マコラ</td><td>攻擊</td></tr>
+<tr><td>10</td><td>グランデ、マコラ1・3、ロザミア1・3、ヴァジラ2</td><td>グランデ、マコラ1・3、ロザミア1・3、ヴァジラ2、ユニ2、主 2-1-2</td><td>マキラ1、マキラ3→主・マコラ；防禦 マキラ 以外（賣 マキラ）</td></tr>
+<tr><td>11</td><td>光5w＊、主1・2</td><td>光5w＊</td><td>ゴブロ、マコラ1・3、ロザミア1・3、ヴァジラ2、主2</td></tr>
+<tr><td>12</td><td>ユニ2、主2・2</td><td>—</td><td>グランデ、ユニ2、主 2-1-2</td></tr>
+<tr><td>13</td><td>—</td><td>—</td><td>光5w＊</td></tr>
+</tbody></table></div>
+<p>作者註：13T 最慢最穩（翻車點只有送 マキラ）；延長 マキラ 11T 最快但操作多；延長 ゾーイ 11T 比 13T 快、但多奶 2 口 ゾーイ，暖機翻車率略高。沒凹出藍盾（AF 亡語）作者直接重開。之後到 80% 前正常循環，找個地方丟 000，ヴァジラ3 對齊 ロザミア4 一起放。</p>
+<h3>循環公式（和 ibuki 的奇偶回合是同一件事）</h3>
+<ul class="tight">
+<li>ユニ 的 いとし子 每回合 +2（主・ユニ 雙奧義）。不需要延長 buff 時 4T 自然就 +8 可以開 シーズ；要延長就多按 ユニ1。<b>6T 循環：只要 ユニ 4 層就按 1</b>，每 6T 多延長一次、ユニ 按 4 個技能。</li>
+<li>懶人軸：2 次 6T 延長 → 開 ユニ4 → 之後一直 6T 延長。不開 ユニ4 也能過，但開了至少省 40 秒、穩定 3%。</li>
+<li>80～50%：什麼試煉都不管、能解就解，只要進 50 時能開 ユニ2 就好；ヴァジラ3 對齊 ロザミア4。</li>
+</ul>
+<h3>G50 以後（與 ibuki 一致處標粗）</h3>
+<ul class="tight">
+<li>浄土（5 驅散＋FC）→ <b>丟 FC 直接打</b>（遇到 手 Lv1 時防禦 ヴァジラ）。無常（300万×8＋15 弱體）→ <b>直接 A</b>（當回合或前一回合有防禦手腳的話一定補 ロザミア2 砕鎧符）。天蓋（2 弱體技＋800万×3）→ <b>主角雙 トレハン</b>（手腳 Lv1 時防禦 ヴァジラ）。</li>
+<li>五天：手腳以外不管；手腳在不影響試煉時 Lv1 防禦 ヴァジラ、Lv2 正常 A；<b>FC＋腳不卡</b>。藍組可以全卡（卡完只有 6～8T 高揚段），紅組看 DC（進 50 時 DC 22% 就只卡一次打一個破防＋ヴァジラ3）。</li>
+<li>高揚段唯一麻煩是<b>連續 FC</b>：有 AF 藍盾可以只防禦 ヴァジラ（手的話全防）；沒藍盾就全防（奧義天不全防）。機率上 16 hit 要吃超過 12 hit 才會死，約 5% 以下。進 15% 前如果看到 15 弱體，保險丟 ヴァジラ1，避免解失敗帶著白盾進斬殺。</li>
+<li>連續 FC 三種防法的後果：只防 ヴァジラ → 主・ユニ 殘血、吃重壓、敵傷害上升，期間不能再吃第二次 FC，解 2 層天會觸發破防；防 ロザミア 以外 → 敵可能他化自在，看到「3 藍（弱体アビ 3 回）」就放棄、「18 弱體」要給技能；防 ヴァジラ＋ユニ → 不觸發他化自在，主角一般不會暴斃。</li>
+<li>進 15% 前盡量讓第一個神撃預兆那 T 有 ユニ 5 層；低配要確保 buff 回合數夠、而且是「壓進 15%」不是剩 15.8%。</li>
+</ul>
+<h3>神撃：NGA 與 ibuki 的分配對照</h3>
+<div class="tscroll"><table><thead><tr><th>預兆</th><th>NGA（wshzhu）</th><th>ibuki 影片</th></tr></thead><tbody>
+<tr><td>弱体15</td><td>ヴァジラ1 腕白小犬</td><td>ユニ1 → ヨム → 奧義弱體</td></tr>
+<tr><td>600万×5</td><td>宙斯 ＋ A（高配可直接 A，求穩不建議）</td><td>快速召喚 ゼウス ＋ 主／ユニ 奧義</td></tr>
+<tr><td>120hit／1 億／6 驅散</td><td>直接 A</td><td>戌躍甘撒／FC＋全員奧義／FC＋奧義</td></tr>
+<tr><td>弱体30</td><td><b>DC 左 ＋ ロザミア2 ＋ FC</b>（或 ヴァジラ3 滾鍵盤，全中約 25）</td><td>シーズ→ヴァジラ 腕白小犬×2 ＋ 砕鎧符</td></tr>
+<tr><td>240hit</td><td>ヴァジラ3（配置差補 ヴァジラ1；無破壊武器就交 DC 左）</td><td>腕白小犬＋戌躍甘撒＋普攻（每 T 約 260 hit）</td></tr>
+<tr><td>2 億</td><td>宙斯＋FC（＋ヴァジラ1）；低配一定要 ヴァジラ3／ロザミア4</td><td>戌躍甘撒＋シーズ 全員奧義</td></tr>
+<tr><td>600万×10</td><td><b>トリプルゼロ 裏（黑 000）</b></td><td><b>DC 左 ＋ FC</b></td></tr>
+<tr><td>驅散12</td><td>ヴァジラ3（高配只要 ヴァジラ1）</td><td>戌躍甘撒＋転開符＋ヨム 普攻</td></tr>
+</tbody></table></div>
+<p>NGA 懶人軸：7 層進神撃、ユニ 每 T 都按，第一圈打 2 個 ヴァジラ3 並把它轉好；第二圈記住要用 000 的用 000，其餘有 ヴァジラ3 就按、沒轉好就交 DC，3 個 ヴァジラ3＋DC＋000 剛好蓋住第二圈 5T。進門 9 層以上連 ユニ1 都不用按。G100 那回合開始時 コウ／神盾 buff ≥7 就不用再延長主角（延長 ゾーイ 軸看神盾，其他看 コウ）。</p>
+<h3>替代與回合數估算</h3>
+<ul class="tight">
+<li>影響力：角色 ＞ 召喚 ＞ 破壊武器 ＞＞ 其他一把 LM 武器。紅組約 70T 基準：藍組 +4～5、光巫女替 ゾーイ +4～5、少一把白騎＊ +2～3、神技／神撃代替 神奧 +2、不帶 ファスティバ +6～7、弗雷替 光5w +5～6；<b>86T 內能打完</b>，50% 打完要剩 13 分半以上。</li>
+<li>替代：ゾーイ → 光巫女 → 全隊 20 追擊角色；ファスティバ → 無限＊ → 萌王＊／光火龍＊；召喚 光5w ＞ 弗雷 ＞ 托爾。武器下位：少白騎→特殊 コスモス＋跨包／団長斧；少錘子→ユニ武器＞光龍武≈ヴァジラ刀；少 ヴァジラ刀→ルシフェル銃；少破壊武器→奧義上限 ユニ武器。</li>
+<li>神器：唯一必要的是 コウ 的（帶 ファスティバ 時）；ゾーイ／マキラ 要有一個亡語；ユニ 只需 3 技能奧義上限；其他不重要。</li>
+</ul>
+<h3>回覆區問答精華（840 樓挑重點）</h3>
+<details><summary>連續 FC 到底怎麼活？</summary><p>解 2 連 FC 的前提基本上是 AF 亡語凹出的固定減傷「藍盾」，有就只防禦 ヴァジラ；沒有就全防或硬賭（多段傷害，硬賭機率不高）；全防遇到 4 奧義的天就直接埋。DC 夠的話後半可以防手腳來卡回合。</p></details>
+<details><summary>佐伊／瑪琪拉死不掉</summary><p>ゾーイ 死不掉多半是回復上限拉太高（ユニ 的回血造成），把 ゾーイ 回復 LB 全拔就正常；マキラ 本身沒 buff，硬吃都死不掉很奇怪，被特動點到就必死。</p></details>
+<details><summary>240hit 差一點、30 弱體沒解</summary><p>240 不夠通常是輸出不夠、追擊少、角色沒 TA：補 ヴァジラ1-3-1、按主1（自帶追擊）、補技傷；ヴァジラ 被動判定次數會波動，剛好卡在 240 附近差一點是正常的。30 弱體沒解多半是 ロザミア4 掉了：進 15% 後第一個 ロザミア4 對齊主角第一次延長，求穩再補 ヴァジラ1。看 buff 選一個錨點（コウ 或神盾）就夠，錨點有剩其他就有剩。</p></details>
+<details><summary>時間不夠</summary><p>藍組進 50 約 16 分；按完 12 個技能看到光背時要剩 13 分半，剩 14 分左右算極限；84～86T 要硬體與手法都拉滿。</p></details>
+<details><summary>淨土＋手 Lv1 防禦了瓦姬拉主角還是被飛</summary><p>照理不會；開插件看技傷打了多少、有沒有漏按 FC。</p></details>
+<details><summary>G 掉 5 驅散＋FC 的「強化縮短 5T」會不會致命？</summary><p>吃一次無所謂。</p></details>
+</section>
+
+<section id="qa">
+<h2>留言精華 <small>作者 ibuki 的回覆，50 則留言整理</small></h2>
+<details><summary>開幕 150hit／奥義10 預兆常常提早一回合解掉？</summary><p>hit 太多。增加主人公與 ユニ 以外角色的 ガード；主人公與 ユニ 奧義的 hit 數固定，記下來每回微調；也可以多開 ガード 再用 マコラ4（脱兎之如）或 トリゼロ 補。</p></details>
+<details><summary>7T 時 ゾーイ 落不掉／提早落？</summary><p>試練期間的傷害是<b>最大 HP 比例</b>，與 ガード 無關，HP 越高越容易死。要落的角色調 LB／覺醒タイプ（留言者把 ゾーイ 防御覺醒→連撃、拿掉主人公「味方全体HP」LB 後就正常）。</p></details>
+<details><summary>進神撃區間要準備什麼？</summary><p>理想：いとし子の願い 9～10 層、ヨムスボルグ 可用。進 G100 浄土那 T 若 コウ 奧義 buff 剩 7T 以上就不必再延長。HP 低於 20% 後 ユニ2 基本溫存；1 周目 ヴァジラ3（戌躍甘撒）用 2 次、2 周目 3 次（運好 4 次）。</p></details>
+<details><summary>いとし子 層數怎麼調？</summary><p>例：いとし子 6 用 ヨム 那 T 刻意多按 ユニ1，下一 T 按 ユニ2，再 2T 後用 7 層狀態 ヨム。影片青ルート 15T 有按 ユニ1 就是這個調整（也讓 ユニ4 提早 1T 起動）。</p></details>
+<details><summary>600万×10 用 DC左＋ゼウス 還是解不掉？</summary><p>代表主人公或 ユニ 的奧義沒到 600 万。道中 800万×3 能解的話神撃不可能不夠，先檢查 buff 是否斷掉（グランデ／フェアプリ 只在開頭召喚）。</p></details>
+<details><summary>預兆是不是全解？</summary><p>幾乎全解，<b>解不掉的只有奧義／ダメアビ系</b>。</p></details>
+<details><summary>有破壊武器的話？</summary><p>hit 數夠了，不需要 トール，改把 トリゼロ 放前排增加解預兆手段；DC 槽夠就不必太在意 いとし子 數。</p></details>
+<details><summary>神撃 vs 神奥（破壊武器第 3 技能）？</summary><p>日常用 神撃，但 solo 用 神奥 編成自由度更高。留言者改 神奥 後奧義達 800 万，赤ルート 28:35 通關。</p></details>
+<details><summary>沒有 フェアプリ／クリゾーイ／六竜大事なもの／破壊武器 能過嗎？</summary><p>作者舊影片（ザルハメリナ＋トール、無破壊武器）就通關了，可以。クリゾーイ 與 バレファスティバ 二選一：火力 ゾーイ 高，但泛用性 ファスティバ 高。</p></details>
+<details><summary>怎麼再縮時間？</summary><p>不多按技能、不多召喚、奧義硬直以外不停手；找自己裝備裡火力最高的組合。</p></details>
+<details><summary>結尾字幕</summary><p>赤 25:39／青 27:34（自身最佳青 27:27）。神撃區間少按幾次 FC 可再省幾秒；想要能再少 1T 的編成。バドラ斧→バサラ刀＋神奥 回合數不變，所以這套未必最佳、バサラ刀 的防御無視意外地不重要。</p></details>
+</section>
+
+<section id="glossary">
+<h2>譯名對照 <small>中文 WIKI 譯名</small></h2>
+<p class="lede">角色與技能譯名以<a href="https://gbf.huijiwiki.com/" target="_blank" rel="noopener">碧藍幻想中文維基（灰機）</a>為準並轉為繁體；維基查無的少數名稱以「＊」標示為直譯或音譯。右下角「顯示日文原名」可在全頁術語後附上原文，方便對照遊戲內顯示。</p>
+<!--__GLOSSARY__-->
+</section>
+
+<section id="src">
+<h2>來源與注意</h2>
+<ul class="tight">
+<li>主影片：<a href="https://www.youtube.com/watch?v=17x_Ffb-Orc" target="_blank" rel="noopener"><span class="raw">【グラブル】ヴェルサシア光ソロ 妥協なし編成 赤ルート・青ルート(スマホ単窓操作)</span></a>（ibuki，2026-10-15）。章節：赤 0:00／50% 12:34／神撃1 21:29／神撃2 23:33；青 26:22／50% 40:28／神撃1 49:51／神撃2 51:55；AF 詳細 54:30。</li>
+<li>機制講解：<a href="https://www.youtube.com/watch?v=8AGZsQ0rjWA" target="_blank" rel="noopener">sus翔「極媽機制試煉圖文講解 中文CC字幕」</a>（2025-11-14，含 57 則留言的補充：DC 分組共用、G50～G100 每回合需 1 億傷害否則他化自在、理超為個人、G100 前未解預兆 DC 會扣）。</li>
+<li>行動表：<a href="https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/512616" target="_blank" rel="noopener">gamewith 行動表</a>、<a href="https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/527105" target="_blank" rel="noopener">gamewith 光属性編成</a>、<a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88/%E3%83%9E%E3%83%AB%E3%83%81%E3%83%90%E3%83%88%E3%83%AB/%E3%83%B4%E3%82%A7%E3%83%AB%E3%82%B5%E3%82%B7%E3%82%A2.html" target="_blank" rel="noopener"><span class="raw">神ゲー攻略</span> 行動表</a>、<a href="https://gbf.huijiwiki.com/wiki/Boss/%E6%98%BE%E7%8E%B0%C2%B7%E7%A0%B4%E5%9D%8F%E4%B9%8B%E5%8C%96%E8%BA%AB" target="_blank" rel="noopener">中文維基 顯現・破壞之化身</a>。</li>
+<li>NGA：<a href="https://ngabbs.com/read.php?tid=46597937" target="_blank" rel="noopener">wshzhu「虚诈万圣狗光极妈solo」</a>（2026-04-18，9/04 更新，含 840 樓問答；需登入）。</li>
+<li>光 solo 其他寫法：<a href="https://note.com/onigiri_gbf/n/n8ccbe8d13d62" target="_blank" rel="noopener">note 羅針盤（破壊武器なし ユニ軸）</a>、<a href="https://note.com/okisato_game/n/n5c6390ccf3d3" target="_blank" rel="noopener">note Okisato（虚詐ファイオリ）</a>、<a href="https://forum.gamer.com.tw/C.php?bsn=25204&snA=15286" target="_blank" rel="noopener">巴哈 Ran「極媽單面光 不換人 無媽武250法」</a>、<a href="https://forum.gamer.com.tw/C.php?bsn=25204&snA=15164" target="_blank" rel="noopener">巴哈 Sakagami「6屬極媽心得」</a>、<a href="https://www.youtube.com/watch?v=xnsI3KRj8Wc" target="_blank" rel="noopener">北国勢 赤ルート 光ソロ</a>、<a href="https://www.youtube.com/watch?v=E9PCAfukm6E" target="_blank" rel="noopener">Dengaku 破壊武器無し 赤</a>。</li>
+</ul>
+</section>
+
+<footer>整理日期 2026-12-28。本頁為粉絲整理，非官方資料；攻略內容與影片版權屬原作者。</footer>
+<div class="jpbar">
+<details class="quick" id="quick"><summary>⚡ 突發狀況速查</summary>
+<div class="qp">
+<h4>現在遇到什麼？點一下就看怎麼辦</h4>
+<p class="hint">打到一半用的：先找徵兆，照「立刻做」的順序按。想看影片裡的實例就點 T 編號。</p>
+<details class="qs"><summary>連續 FC 預兆，FC 槽不是「発動可能」<span class="sg">G50 後・神撃</span></summary><div class="do"><ol><li>有 トリプルゼロ 裏（パラダイス・ロスト）→ 召喚，預兆直接中斷。</li><li>沒有 → 吃下去：NGA 建議有 AF 藍盾時只防禦 ヴァジラ（預兆帶「手」就全防）；沒藍盾全防（奧義天不全防）；防 ヴァジラ＋ユニ 不會觸發他化自在。16 hit 要中超過 12 才會死。</li><li>神撃中且上面都沒有 → DC 右（全體無效）保命。</li></ol><span class="ex">影片：<a href="#b61">藍 T61</a>（000 裏）・<a href="#r59">紅 T59</a>（正常按 FC）・<a href="#nga">NGA 三種防法後果</a></span></div></details>
+<details class="qs"><summary>快到 15% 時跳出「弱体15回」<span class="sg">17%～15%</span></summary><div class="do"><ol><li>保險加按 ヴァジラ1 腕白小犬，確保這個弱體預兆一定解掉。</li><li>原因：解失敗會讓敵帶著白盾（減傷）進神撃，第一輪就打不動。NGA 作者列為錯題本。</li></ol><span class="ex">來源：<a href="#nga">NGA 對照</a></span></div></details>
+<details class="qs"><summary>開幕 hit 數比影片快（150hit 快被打完）<span class="sg">T1～T9</span></summary><div class="do"><ol><li>主角、ユニ 以外再多開一個人的防禦。</li><li>算：主角與 ユニ 奧義的 hit 數固定，預兆剩餘 hit 比下回合會打的少就全開。</li><li>要細調用 マコラ4 脱兎之如 或 トリゼロ 補 hit。</li></ol><span class="ex">影片：<a href="#r4">紅 T4</a>～<a href="#r9">T9</a> 的防禦開法</span></div></details>
+<details class="qs"><summary>該死的角色沒死（佐伊 T7／瑪琪拉 T10 還活著）<span class="sg">T4～T11</span></summary><div class="do"><ol><li>那回合關掉他的防禦、不要補血，讓比例傷害打死。</li><li>還是不死＝HP 太高，這場先打完，賽後改 LB／覺醒類型（佐伊 防御→連撃、拿掉主角「味方全体HP」LB）。</li><li>反過來 ユニ 太低 → 多按一次 ユニ1 或治癒藥水（影片 T6 補兩瓶）。</li></ol><span class="ex">影片：<a href="#r6">紅 T6</a> 補藥・<a href="#r7">紅 T7</a> 佐伊落</span></div></details>
+<details class="qs"><summary>快到 90%／暴擊可能一口氣跳過<span class="sg">91～92%</span></summary><div class="do"><ol><li>那回合只按攻擊，不開 ヨム 三連。</li><li>90% 在回合開頭觸發後，照 1 億 → 6 奧義 全員奧義解。</li></ol><span class="ex">影片：<a href="#r16">紅 T16</a>・<a href="#b16">藍 T16</a></span></div></details>
+<details class="qs"><summary>單數回合愛子之願不到 7 層，把握今朝按不了<span class="sg">全程</span></summary><div class="do"><ol><li>這回合只按一次 ヨムスボルグ，照常攻擊。</li><li>下一回合 ユニ1 補層，把 シーズ 往後挪一回合即可，不用追。</li><li>HP 20% 以下改成存層：不用 シーズ，每回合 ユニ1，進 G100 前湊到 9～10。</li></ol><span class="ex">影片：<a href="#r37">紅 T37</a>・<a href="#b36">藍 T36</a>（只按一次 ヨム）・<a href="#b15">藍 T15</a>（刻意補層）</span></div></details>
+<details class="qs"><summary>800万×3／600万×N 奧義沒打到門檻<span class="sg">G50 後・神撃</span></summary><div class="do"><ol><li>當回合還有 FC → 先按 FC（算 225 万一段）。</li><li>快速召喚 宙斯 可用 → 召喚，CRITICAL 一下就是一段 ≥600 万。</li><li>都沒有 → 吃下去，下回合 ユニ1 補血；常態打不到 800 万是裝備問題。</li></ol><span class="ex">影片：<a href="#r65">紅 T65</a>（宙斯補一段）・<a href="#r71">紅 T71</a>（DC 左＋FC）</span></div></details>
+<details class="qs"><summary>六欲天抽到「腳」，boss 二動、每回合跳 CT 技<span class="sg">G50～G100</span></summary><div class="do"><ol><li>Lv2 的時候用 TA 解掉它（主角確定 TA＋瓦姬拉），boss 破防休一回合。</li><li>連續 CT 技時資源順序：天蓋→トレハン（CD 2 剛好）、浄土→FC／000 裏、無常→砕鎧符 沒好就直接打。</li></ol><span class="ex">影片：<a href="#r49">紅 T49</a>～<a href="#r50">T50</a> 連續天蓋</span></div></details>
+<details class="qs"><summary>神撃順序不好（600万×10 時 FC 沒好／弱体30 時碎鎧符冷卻）<span class="sg">神撃 2 周目</span></summary><div class="do"><ol><li>600万×10：ibuki＝DC 左減半（剩 5 段）＋FC（剩 4 段），主角與 ユニ 四段奧義都要 ≥600 万；NGA＝直接用 トリプルゼロ 裏 中斷，把 DC 左留給弱体30。</li><li>弱体30：ibuki＝ユニ2 シーズ 點 ヴァジラ → 腕白小犬＋×2 ＋ 戌躍甘撒；NGA＝DC 左＋ロザミア2 砕鎧符＋FC（或 ヴァジラ3 後普攻滾弱體，全中約 25）。</li><li>ディスペル12：ユニ1＋戌躍甘撒＋ヨム 後攻擊，驅散靠奧義附帶（NGA：ヴァジラ3，高配只要 ヴァジラ1）。</li><li>240hit 差一點：補 ヴァジラ1-3-1、主1；30 弱體沒解多半是 ロザミア4 掉了，進 15% 後第一個 ロザミア4 對齊主角的延長。</li></ol><span class="ex">影片：<a href="#r69">紅 T69</a>（弱体30）・<a href="#r71">紅 T71</a>／<a href="#b76">藍 T76</a>（600万×10）</span></div></details>
+<details class="qs"><summary>屏障被打掉了／有人 HP 掉很多<span class="sg">全程</span></summary><div class="do"><ol><li>快速召喚 宙斯 可用 → 召喚，全員屏障 5000 補回。</li><li>偶數回合 ユニ1 活力煥然 會回血；單人掉太多就這回合先補。</li><li>下一個是奧義系預兆（會吃）→ 開那個人的防禦（影片 T53、T55 對瓦姬拉開）。</li></ol><span class="ex">影片：<a href="#r26">紅 T26</a>・<a href="#b62">藍 T62</a>（補屏障）</span></div></details>
+</div></details>
+<label><input type="checkbox" id="showjp"> 顯示日文原名</label></div>
+</div>
+
+<script>
+/*__DATA__*/
+(function(){
+  const VID="https://www.youtube.com/watch?v=17x_Ffb-Orc&t=";
+  const $=id=>document.getElementById(id);
+  const plain=s=>s.replace(/<[^>]+>/g,'');
+  const esc=s=>s.replace(/&(?!amp;|lt;|gt;)/g,'&amp;');
+  function fmt(s){const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0');}
+  function omenKind(o){ if(!o||o.startsWith('—'))return null; if(/神撃|神擊/.test(o))return 'shin'; if(/浄土|淨土|G100/.test(o))return 'boss'; return 'omen'; }
+  function actor(seg){
+    const p=plain(seg).trim();
+    if(/^(主|尤姆斯堡|寶藏尋獵|北境之王|ヨム|トレハン|ノルデン)/.test(p))return 's-main';
+    if(/^(尤妮|ユニ|活力煥然|把握今朝|平衡之啟|シーズ|リヴァイタライズ|ポルタ)/.test(p))return 's-uni';
+    if(/^(蘿莎米婭|ロザミア|碎鎧符|轉開符|共鳴符|陸踏符)/.test(p))return 's-rosa';
+    if(/^(瓦姬拉|ヴァジラ|戌躍|腕白|犬神)/.test(p))return 's-vaj';
+    if(/^(蔻|コウ|狐之|玖之)/.test(p))return 's-kou';
+    if(/^(聖誕佐伊|佐伊|ゾーイ|聖潔期願|稜鏡)/.test(p))return 's-zoe';
+    if(/^(瑪蔻拉|マコラ|二兔|卯為|脫兔|花折)/.test(p))return 's-mak';
+    if(/^(聖誕瑪琪拉|瑪琪拉|マキラ|浮聖|飛鳥)/.test(p))return 's-mkr';
+    if(/^(召喚|快速召喚|好友召喚|宙斯|零零零|000|至高秩序|神盾|戈德)/.test(p))return 's-sum';
+    if(/^(FC|DC|全連鎖|致命連鎖|次元連鎖)/.test(p))return 's-fc';
+    if(/^(回復|治癒藥水|萬能藥水)/.test(p))return 's-heal';
+    if(/^(貼圖|Stamp)/.test(p))return 's-stamp';
+    if(/^(攻撃|攻擊|防禦 後攻撃|防禦 後攻擊)/.test(p))return 's-atk';
+    return '';
+  }
+  function splitSteps(s){ // split on → only outside parentheses and outside tags
+    const out=[]; let cur='', depth=0, tag=false;
+    for(const ch of s){
+      if(ch==='<')tag=true; else if(ch==='>')tag=false;
+      if(!tag){ if(ch==='（'||ch==='(')depth++; else if(ch==='）'||ch===')')depth=Math.max(0,depth-1); }
+      if(ch==='→'&&depth===0&&!tag){ if(cur.trim())out.push(cur); cur=''; continue; }
+      cur+=ch;
+    }
+    if(cur.trim())out.push(cur); return out;
+  }
+  function guards(gd){
+    const p=plain(gd); if(/全 OFF/.test(p)||!p) return [];
+    const left=p.split('ON')[0]; const set=new Set((left.match(/[1-4]/g)||[]).map(Number)); return [...set];
+  }
+  const ledger=$('ledger'), btnR=$('btn-red'), btnB=$('btn-blue'), only=$('only-omen'), q=$('q');
+  let route='red';
+  function render(){
+    const D=route==='red'?window.RED:window.BLUE;
+    ledger.className='tl '+route;
+    const kw=q.value.trim().toLowerCase();
+    const frag=document.createDocumentFragment();
+    D.phases.forEach(ph=>{
+      const all=D.turns.filter(t=>t[0]>=ph[1]&&t[0]<=ph[2]);
+      const rows=all.filter(t=>{
+        if(only.checked&&!omenKind(t[3]))return false;
+        if(kw){const hay=plain(t[3]+' '+t[4]+' '+t[5]+' '+t[6]).toLowerCase(); if(!hay.includes(kw))return false;}
+        return true;
+      });
+      if(!rows.length)return;
+      const band=document.createElement('div'); band.className='pband';
+      const hp0=all[0][2], hp1=all[all.length-1][2];
+      const [pn,pw]=(ph[3]||'').split('突發：');
+      band.innerHTML='<div class="pt"><h3>'+ph[0]+'</h3><span class="pm num">T'+ph[1]+(ph[2]>ph[1]?'–T'+ph[2]:'')+' ・ 敵 HP '+hp0+'%'+(hp1!==hp0?' → '+hp1+'%':'')+' ・ '+fmt(all[0][1])+'</span></div>'+(pn&&pn.trim()?'<p class="pn">'+esc(pn.trim())+'</p>':'')+(pw&&pw.trim()?'<p class="pw">'+esc(pw.trim())+'</p>':'');
+      frag.appendChild(band);
+      rows.forEach(t=>{
+        const [T,sec,hp,om,ac,gd,nt]=t; const k=omenKind(om);
+        const steps=splitSteps(ac).map(s=>'<li class="'+actor(s)+'">'+esc(s.trim())+'</li>').join('');
+        const g=guards(gd);
+        const gHtml='<span class="guard" title="防禦 ON 的位置">防禦 '+[1,2,3,4].map(i=>'<i class="'+(g.includes(i)?'on':'')+'">'+(i===1?'主':i)+'</i>').join('')+'</span>';
+        const badge=k?'<span class="badge '+(k==='shin'?'red':k==='boss'?'violet':'gold')+'">'+(k==='shin'?'☠':k==='boss'?'✦':'⚠')+' '+esc(om)+'</span>':'<span class="badge gray">無預兆</span>';
+        const row=document.createElement('article'); row.className='turn'+(k?' '+k:''); row.id=route[0]+T;
+        row.innerHTML='<div class="rail"><a class="tn" href="'+VID+sec+'s" target="_blank" rel="noopener" title="YouTube '+fmt(sec)+'">T'+T+'</a><span class="ts num">'+fmt(sec)+'</span></div>'+
+          '<div class="tcard"><div class="top"><span class="hp num"><span class="hpbar"><i style="--p:'+hp+'%"></i></span>'+hp+'%</span>'+badge+gHtml+'</div>'+
+          '<ol class="steps">'+steps+'</ol>'+(nt?'<p class="tnote">'+esc(nt)+'</p>':'')+'</div>';
+        frag.appendChild(row);
+      });
+    });
+    ledger.replaceChildren(frag);
+    if(!ledger.children.length){
+      const e=document.createElement('div'); e.className='pband';
+      e.innerHTML='<div class="pt"><h3>沒有符合條件的回合</h3></div><p class="pn">搜尋字「'+esc(q.value)+'」或「只看有預兆」篩選把全部回合都濾掉了。<button type="button" id="reset-f" class="pill gold" style="border:0;cursor:pointer;font:inherit">清除篩選，顯示全部 '+D.turns.length+' 回合</button></p>';
+      ledger.appendChild(e);
+      e.querySelector('#reset-f').addEventListener('click',()=>{q.value='';only.checked=false;render();});
+    }
+    btnR.setAttribute('aria-pressed',route==='red'); btnB.setAttribute('aria-pressed',route==='blue');
+  }
+  // 重新載入時一律從乾淨狀態開始（檢視器會保留表單內容，舊搜尋字會把回合全部濾掉）
+  q.value=''; only.checked=false;
+  btnR.addEventListener('click',()=>{route='red';render();});
+  btnB.addEventListener('click',()=>{route='blue';render();});
+  only.addEventListener('change',render); q.addEventListener('input',render);
+  const box=$('codexbox'); let of='all';
+  function renderCodex(){
+    const groups=[]; const map=new Map();
+    window.OMENS.forEach(o=>{ if(of==='red'&&o.r==='青')return; if(of==='blue'&&o.r==='赤')return; if(!map.has(o.g)){map.set(o.g,[]);groups.push(o.g);} map.get(o.g).push(o); });
+    box.innerHTML=groups.map(g=>'<div class="ogroup"><h3>'+g+'</h3><div class="ogrid">'+map.get(g).map(o=>
+      '<div class="ocard r'+o.r+'"><div class="oh"><div class="on">'+esc(o.n)+'</div><span class="pill '+(o.r==='赤'?'red':o.r==='青'?'blue':'gray')+'">'+o.r+'</span></div>'+
+      '<div class="row"><i>◆</i><div><b>條件</b>　'+esc(o.c)+'</div></div>'+
+      '<div class="row"><i>✦</i><div><b>效果</b>　'+esc(o.e)+'</div></div>'+
+      '<div class="row how"><i>➤</i><div><b>這套</b>　'+esc(o.h)+'</div></div>'+
+      '<div><span class="v v-'+o.v+'">'+o.v+'</span></div></div>').join('')+'</div></div>').join('');
+    ['all','red','blue'].forEach(k=>$('of-'+k).setAttribute('aria-pressed',of===k));
+  }
+  ['all','red','blue'].forEach(k=>$('of-'+k).addEventListener('click',()=>{of=k;renderCodex();}));
+  const sj=$('showjp');
+  function applyJp(){document.body.classList.toggle('showjp',sj.checked);try{localStorage.setItem('showjp',sj.checked?'1':'0');}catch(e){}}
+  try{ sj.checked=localStorage.getItem('showjp')==='1'; }catch(e){}
+  sj.addEventListener('change',applyJp); applyJp();
+  function goHash(){
+    let h=''; try{h=decodeURIComponent(location.hash||'');}catch(e){}
+    const m=h.match(/^#([rb])(\d+)$/); if(!m) return;
+    const want=m[1]==='b'?'blue':'red';
+    if(route!==want){route=want;render();}
+    const el=document.getElementById(m[1]+m[2]); if(el){el.scrollIntoView({block:'center'});}
+  }
+  try{ if(location.hash==='#blue'){route='blue';} }catch(e){}
+  renderCodex(); render(); goHash();
+  window.addEventListener('hashchange',goHash);
+  // 速查面板裡的 T 連結：切路線 + 捲到該回合 + 關閉面板
+  document.querySelectorAll('.quick a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);try{history.replaceState(null,'','#'+id);}catch(e2){} document.getElementById('quick').open=false; goHash();}));
+})();
+</script>
