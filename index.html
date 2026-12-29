@@ -185,6 +185,9 @@ input[type=search]{font:inherit;padding:8px 12px;border:1px solid var(--line);bo
 .nl .yo{padding:2px 9px;border-radius:8px;background:var(--sel);color:var(--sel-ink);white-space:nowrap}
 .nl .yo.off{background:var(--surface2);color:var(--muted)}
 .nl .steps,.nrow .steps{margin:0}
+.nloop h4{margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-family:var(--display);font-size:.98rem;color:var(--gold-ink)}
+.nlx .steps li{counter-increment:none;padding-left:12px} .nlx .steps li::before{content:none}
+.nlx .xd{margin:0;max-width:none;font-size:.86rem} .nlx .xr{color:var(--muted);font-size:.78rem;white-space:normal} .nlx .xr a{white-space:nowrap}
 .nrow{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:8px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:8px 14px;align-items:start}
 .nrow .nw b{display:block;font-size:1rem;line-height:1.35;margin-bottom:3px}
 .nrow .nw .nd{font-size:.78rem;color:var(--muted);margin-right:8px}
@@ -870,6 +873,14 @@ loop: [
  [0, "5 層以下", "<span class='tm' data-jp='ユニ'>尤妮</span>1 <span class='tm' data-jp='リヴァイタライズ'>活力煥然</span> → 攻擊"],
  [0, "6 層以上", "攻擊"]
 ],
+// 循環卡下半：不看預兆、不看層數，只看自己亮了沒的三顆（影片按的回合列在後面）
+extraHead: "循環之外：亮了就按",
+extraHint: "這三顆不看預兆也不看層數，只看自己亮了沒。和 <span class='tm' data-jp='ヨムスボルグ'>尤姆斯堡</span> 同一回合時，先按這幾顆再按 <span class='tm' data-jp='ヨムスボルグ'>尤姆斯堡</span>，影片每次都是這個順序。",
+extra: [
+ {k:"<span class='tm' data-jp='ロザミア'>蘿莎米婭</span> <span class='tm' data-jp='転開符'>轉開符</span>", d:"冷卻 8 回合，亮了就按。", ex:{red:["r23","r31","r39","r47","r55"], blue:["b23","b31","b38","b45","b52","b59"]}},
+ {k:"<span class='tm' data-jp='ヴァジラ'>瓦姬拉</span> <span class='tm'>戌躍甘撒</span>", d:"冷卻 15 回合，和 <span class='tm' data-jp='ロザミア'>蘿莎米婭</span>4 <span class='tm' data-jp='転開符'>轉開符</span> 同一回合一起按。影片按完這幾次就留到 <span class='tm' data-jp='神撃'>神擊</span> 才再按。", ex:{red:["r31","r47"], blue:["b31","b45"]}},
+ {k:"快速召喚 <span class='tm' data-jp='ゼウス'>宙斯</span>", d:"四個人身上的 屏障 5000 不見了才按。", ex:{red:["r26"], blue:["b62"]}}
+],
 exNote: "影片：",
 otherNote: "另一條路線那次",
 killNote: "那回合直接把敵方打死，沒有解這一題。",
@@ -1115,7 +1126,8 @@ tabs: [
   function loopHtml(){
     return '<div class="nloop"><h3>'+N.loopHead+'</h3><p class="nh">'+N.loopHint+'</p>'+
       N.loop.map(l=>'<div class="nl"><div class="cond"><span class="yo'+(l[0]?'':' off')+'">'+(l[0]?N.loopOn:N.loopOff)+'</span><span>'+N.loopLayer+' '+l[1]+'</span></div>'+chips(l[2])+'</div>').join('')+
-      '<p class="nex lst">'+N.loopFoot+'<a href="#loop6">6 回合循環</a></p></div>';
+      '<p class="nex lst">'+N.loopFoot+'<a href="#loop6">6 回合循環</a></p>'+
+      (N.extra?'<h4>'+N.extraHead+'</h4><p class="nh">'+N.extraHint+'</p>'+N.extra.map(x=>'<div class="nl nlx">'+chips(x.k)+'<p class="xd">'+esc(x.d)+' <span class="xr">'+N.exNote+byRoute(x.ex).map(i=>tlink(i)).join(' ')+'</span></p></div>').join(''):'')+'</div>';
   }
   function rowHtml(r){
     if(r.grp) return '<h3 class="ngrp">'+esc(r.grp)+'</h3>';

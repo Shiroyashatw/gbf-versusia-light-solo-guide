@@ -181,6 +181,9 @@ input[type=search]{font:inherit;padding:8px 12px;border:1px solid var(--line);bo
 .nl .yo{padding:2px 9px;border-radius:8px;background:var(--sel);color:var(--sel-ink);white-space:nowrap}
 .nl .yo.off{background:var(--surface2);color:var(--muted)}
 .nl .steps,.nrow .steps{margin:0}
+.nloop h4{margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-family:var(--display);font-size:.98rem;color:var(--gold-ink)}
+.nlx .steps li{counter-increment:none;padding-left:12px} .nlx .steps li::before{content:none}
+.nlx .xd{margin:0;max-width:none;font-size:.86rem} .nlx .xr{color:var(--muted);font-size:.78rem;white-space:normal} .nlx .xr a{white-space:nowrap}
 .nrow{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:8px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:8px 14px;align-items:start}
 .nrow .nw b{display:block;font-size:1rem;line-height:1.35;margin-bottom:3px}
 .nrow .nw .nd{font-size:.78rem;color:var(--muted);margin-right:8px}
@@ -780,7 +783,8 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
   function loopHtml(){
     return '<div class="nloop"><h3>'+N.loopHead+'</h3><p class="nh">'+N.loopHint+'</p>'+
       N.loop.map(l=>'<div class="nl"><div class="cond"><span class="yo'+(l[0]?'':' off')+'">'+(l[0]?N.loopOn:N.loopOff)+'</span><span>'+N.loopLayer+' '+l[1]+'</span></div>'+chips(l[2])+'</div>').join('')+
-      '<p class="nex lst">'+N.loopFoot+'<a href="#loop6">6 回合循環</a></p></div>';
+      '<p class="nex lst">'+N.loopFoot+'<a href="#loop6">6 回合循環</a></p>'+
+      (N.extra?'<h4>'+N.extraHead+'</h4><p class="nh">'+N.extraHint+'</p>'+N.extra.map(x=>'<div class="nl nlx">'+chips(x.k)+'<p class="xd">'+esc(x.d)+' <span class="xr">'+N.exNote+byRoute(x.ex).map(i=>tlink(i)).join(' ')+'</span></p></div>').join(''):'')+'</div>';
   }
   function rowHtml(r){
     if(r.grp) return '<h3 class="ngrp">'+esc(r.grp)+'</h3>';
