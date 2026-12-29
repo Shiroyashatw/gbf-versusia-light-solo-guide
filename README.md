@@ -12,6 +12,7 @@
 - `src/template.html` 版面與固定內容
 - `src/turns_red.js`、`src/turns_blue.js` 逐回合資料（`[T, 影片秒數, 敵HP%, 預兆, 操作, 防禦, 備註]`），`phases` 內含每階段注意事項
 - `src/omens.js` 特動圖鑑資料
+- `src/now.js` 「現在按什麼」作戰小抄的資料（階段、預兆列、循環四格）；`ref`／`refs`／`ex` 指向逐回合資料的回合（`r`＝紅、`b`＝藍），按鍵由該回合帶出，不另外抄寫
 - `src/glossary.py` 日→中術語表（`NAMES` 會包成可切換顯示原名的標記，`VOCAB` 直接替換）
 - `src/build.py`、`src/static_render.py` 建置腳本：套用術語表、把逐 T 與圖鑑預先渲染成靜態 HTML
 - `src/notes/` 研究筆記；`src/analysis/` 影片逐段影格解析原始報告
