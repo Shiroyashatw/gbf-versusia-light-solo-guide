@@ -246,7 +246,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <section id="caution">
 <h2>注意事項 <small>作者留言＋影片觀察，先看這裡再開打</small></h2>
 <div class="caut">
-<div class="c"><div class="ic">⚖</div><div><b>開幕靠「最大HP比例傷害」落角色</b><p>破壊の試練 期間每 T 結束吃最大HP比例傷害，與 ガード 無關，HP 越高越容易死。要落的 コウ／ゾーイ／マキラ 不能堆 HP（留言者把 ゾーイ 防御覺醒改連撃、拿掉主人公「味方全体HP」LB 才落得掉）；要活的 ユニ 則 HP 低、不堆回復。</p></div></div>
+<div class="c"><div class="ic">⚖</div><div><b>開幕靠「最大HP比例傷害」落角色</b><p>破壊の試練 期間每 T 結束固定扣自己最大HP 的 10%，與 ガード、防禦力無關，而 ユニ1 的補血是固定量。所以<b>最大HP 越高越早死，太低就死不掉</b>。要落的 コウ／ゾーイ 最大HP 要夠高但不能過頭（影片 73,040／75,530，都是防御覺醒），補血加成不要堆；マキラ 不靠這個，是 T10 關 ガード 讓敵方特技打死（AF 防禦−70%）；主角・ユニ 靠 T6 的藥水活下來。數字見<a href="#hpctl">開幕控血對照</a>。</p></div></div>
 <div class="c"><div class="ic">✚</div><div><b>150hit／奥義10 不能提早解</b><p>提早一回合解掉＝hit 太多。增加主人公與 ユニ 以外角色的 ガード；主與 ユニ 奧義的 hit 數固定，記下來每回微調；可以多開 ガード 再用 マコラ4（脱兎之如）或 トリゼロ 補。</p></div></div>
 <div class="c"><div class="ic">✕</div><div><b>奧義／ダメアビ 系預兆一律放棄</b><p>赤 天蓋（奥義5＋ダメアビ3）、70% 天蓋 奥義5回、青 身光／無常 都不解，用 ゼウス 的 5000 バリア 與 ロザミア／ヴァジラ 的回避吃。作者：幾乎全解，解不掉的只有奧義／ダメアビ系。</p></div></div>
 <div class="c"><div class="ic">♥</div><div><b>いとし子の願い 的節奏</b><p>進神撃前要 9～10 層、ヨムスボルグ 可用。層數不對時：在 いとし子6 用 ヨム 那 T（6 回合循環的第 5 步）刻意多按 ユニ1，下一 T 按 ユニ2，再 2T 後以 7 層用 ヨム（藍路線 T15 就是這個調整）。HP 20% 以下 ユニ2 基本溫存。</p></div></div>
@@ -255,6 +255,30 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <div class="c"><div class="ic">⛨</div><div><b>連續 FC 預兆時的保險</b><p>浄土（ディスペル5＋FC1）連續出現而 FC 還在冷卻時，召喚 トリプルゼロ 裏（パラダイス・ロスト）直接中斷預兆（藍 T61）；DC 不要在這裡用掉。</p></div></div>
 <div class="c"><div class="ic">⚙</div><div><b>速度與替代編成</b><p>不多按技能、不多召喚、奧義硬直以外不停手。有破壊武器時 hit 數足夠、不需 トール，改把 トリゼロ 放前排；solo 用 神奥 比 神撃 編成自由度高；無 フェアプリ／クリゾーイ／破壊武器 也可通關（作者舊影片）。</p></div></div>
 </div>
+<h3 id="hpctl">開幕控血對照（影片紅路線，回合開始時的 HP）</h3>
+<p class="lede">試練期間每回合結束扣自己最大HP 的 10%，補血卻是固定量，所以誰在第幾回合倒下是賽前用最大HP 決定的。照這張表對自己的數字就知道要往哪邊調。</p>
+<div class="tscroll" style="margin-bottom:12px"><table style="min-width:0"><thead><tr><th>回合</th><th>主角</th><th>蔻</th><th>尤妮</th><th>佐伊</th></tr></thead><tbody>
+<tr><td>T1</td><td>32,374</td><td>21,913</td><td>32,894</td><td>37,765</td></tr>
+<tr><td>T2</td><td>27,357</td><td>16,066</td><td>27,773</td><td>31,669</td></tr>
+<tr><td>T3</td><td>22,340</td><td>10,219</td><td>22,652</td><td>25,573</td></tr>
+<tr><td>T4</td><td>17,177</td><td><b>4,226</b></td><td>17,385</td><td>19,331</td></tr>
+<tr><td>T5</td><td>11,868</td><td>陣亡</td><td>11,972</td><td>12,943</td></tr>
+<tr><td>T6</td><td><b>8,889</b></td><td>—</td><td><b>8,889</b></td><td><b>8,885</b></td></tr>
+<tr><td>T7</td><td>34,789</td><td>—</td><td>35,205</td><td><b>1,332</b></td></tr>
+<tr><td>T8</td><td>32,706</td><td>—</td><td>33,287</td><td>陣亡</td></tr>
+<tr><td>最大HP</td><td>64,748</td><td>73,040</td><td>65,789</td><td>75,530</td></tr>
+<tr><td>每回合扣</td><td>6,474</td><td>7,304</td><td>6,578</td><td>7,553</td></tr>
+</tbody></table></div>
+<ul class="tight">
+<li><b>怎麼看</b>：粗體是要對的檢查點。T1 是 浄土 後剩 50%，コウ 另被 AF 扣 20% 所以只剩 30%。T6 主角・ユニ 各喝一瓶 キュアポーション，T7 才回到三萬多；那回合沒按 ユニ1，ゾーイ 沒補到血。コウ 的最大HP 是由每回合扣血量反推的。</li>
+<li><b>算法</b>：每回合「＋補血 − 最大HP×10%」。補血是固定量（影片 1,457，被試練的弱體逐步削到 1,165），不會跟著最大HP 變大，所以<b>最大HP 越高越早死，太低就死不掉</b>。扣滿五回合後剩下的 HP 剛好等於累計補血量，所以 T6 開始時三個人都是約 8,900，和各自的最大HP 無關。</li>
+<li><b>ゾーイ 的範圍</b>：要撐過 T6、死在 T7。照影片的補血量驗算，最大HP 約 51,000～88,000 都會在 T7 陣亡；低於這個範圍 T7 死不掉，高於就 T6 提早死。</li>
+<li><b>コウ 的條件</b>：開場只剩 30% 才會在 T4 死，所以一定要有「開戰消耗最大HP 20%」的 AF，而且最大HP 約 54,000 以上；沒有那個 AF 會和 ゾーイ 一樣撐到 T7。</li>
+<li><b>主角・ユニ</b>：T6 不補的話 T7 會被扣死，影片是 T6 各喝一瓶 キュアポーション（回 50%）。</li>
+<li><b>補血越多越死不掉</b>：ユニ 的回復性能、帶回復上限的 AF 都會把上面的範圍往上推（note 作者 ぺ 就因為 AF 帶回復上限、ゾーイ 常常落不掉而拿掉）。藍路線是 コウ T4 剩 4,372、ゾーイ T6 剩 9,761、T7 剩 2,208，補血的浮動大約就是這個幅度。</li>
+<li><b>死不掉的後果</b>：T9 試練一解除，比例傷害就停了，之後只能關 ガード 讓敵方特技打死，「戰鬥不能時」的 AF 強化和後排接力全部往後延，通常直接重來比較快。</li>
+<li><b>賽前驗證</b>：開 トライアルモード 打到 T7 對照上表：コウ T4 約 4,200、三人 T6 約 8,900、ゾーイ T7 一千多。</li>
+</ul>
 </section>
 
 <section id="party">
@@ -267,15 +291,15 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <div class="member" style="--c:var(--c-kou)"><div class="hd"><div class="av">蔻</div><div><div class="nm">コウ（光）</div><div class="role">2nd・T4 陣亡（刻意）</div></div></div>
 <div class="af">Lv80 防御覺醒 ・ AF 金華香炉 Lv1：弱体耐性7.2%／クリ13.2%／通常攻撃与ダメ+10400／開戰時消耗最大HP20%，3T 後ダメ上限UP10%</div>
 <div class="chips"><span>玖之舞・待宵月＋</span><span>狐之庇傘</span></div>
-<ul><li>T4 放完 狐之庇傘（前後的主・ユニ 奧義即時、奧義 2 回、自動復活）就陣亡；LB 振 HP★3／TA／光攻／奧義。</li></ul></div>
+<ul><li>T4 放完 狐之庇傘（前後的主・ユニ 奧義即時、奧義 2 回、自動復活）就陣亡（最大HP 73,040，開場被 AF 扣到 30%）；LB 振 HP★3／TA／光攻／奧義。</li></ul></div>
 <div class="member" style="--c:var(--c-uni)"><div class="hd"><div class="av">尤</div><div><div class="nm">ユニ（リミテッド）</div><div class="role">3rd・全程存活（核心）</div></div></div>
 <div class="af">Lv80 攻撃覺醒 +300 ・ AF サント・ローブ Lv5：有利属性軽減5.2%／アビダメ14.4%／奥義ダメ上限12.3%／未攻擊時隨機強化 2 個</div>
 <div class="chips"><span>①リヴァイタライズ</span><span>②シーズ・ザ・デイ（いとし子 7）</span><span>③ヴィズ・ヴォロンタティス</span><span>④ポルタ・プラーナ（いとし子 10）</span></div>
 <ul><li>奧義 インノートム・ユニバース＋ 會觸發 ①。④ 調停の願い：光屬永續 攻防／DA100%／TA30%／上限10%／技能 CT −1。LB：攻撃★9、HP★7、光攻、奧義、サポアビ★3；EX 回復性能+30%。</li></ul></div>
 <div class="member" style="--c:var(--c-zoe)"><div class="hd"><div class="av">佐</div><div><div class="nm">クリスマスゾーイ</div><div class="role">4th・T7 陣亡（刻意）</div></div></div>
-<div class="af">Lv80 回復覺醒 ・ AF オミナス・トーテム Lv5：奥義ダメ15.6%／弱体耐性9.3%／戰鬥不能時全體隨機強化 4 個</div>
+<div class="af">Lv80 防御覺醒 ・ AF オミナス・トーテム Lv5：奥義ダメ15.6%／弱体耐性9.3%／戰鬥不能時全體隨機強化 4 個</div>
 <div class="chips"><span>サイレントウィッシュ</span><span>プリズムグレイス＋</span></div>
-<ul><li>T1・T7 放 サイレントウィッシュ（奧義性能／追加ダメ，2 次後擴及全體）；HP 調到 7～9T 內會被比例傷害打死。</li></ul></div>
+<ul><li>T1・T7 放 サイレントウィッシュ（奧義性能／追加ダメ，2 次後擴及全體）；最大HP 75,530，T7 開始剩 1,332、回合末被比例傷害打死（可容許的範圍見<a href="#hpctl">開幕控血對照</a>）。</li></ul></div>
 <div class="member" style="--c:var(--c-mak)"><div class="hd"><div class="av">蔻</div><div><div class="nm">マコラ</div><div class="role">Sub1・T5 上場 → T11 自退</div></div></div>
 <div class="af">Lv100 連撃覺醒 +300 ・ AF オミナス・ストーン Lv5：TA4.8%／奥義ダメ14.4%／アビ上限11.2%／未攻擊時隨機強化 5 個</div>
 <div class="chips"><span>花折実取＋</span><span>二兎追走＋</span><span>卯為転変</span><span>脱兎之如</span></div>
@@ -293,7 +317,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <div class="chips"><span>共鳴符＋（無敵／逆境／仮面の秘力）</span><span>陸踏符</span><span>転開符</span><span>砕鎧符・肆重＋（弱体 4）</span></div>
 <ul><li>奧義 操符剣術・晦冥閃（仮面の秘力／被ダメ減少）。LB 有振 背水★3、反射★3。G100 浄土 時不開 ガード 的就是她。</li></ul></div>
 <div class="member" style="--c:var(--c-heal)"><div class="hd"><div class="av">法</div><div><div class="nm">ファスティバ（バレンタイン）</div><div class="role">Sub5・不上場</div></div></div>
-<div class="af">回復覺醒 ・ AF サント・ブーツ Lv5：回避5.2%／HP+870／最大HP上昇・防御−70%／サブ時每 5T 給敵隨機弱體 1 個</div>
+<div class="af">平衡覺醒 ・ AF サント・ブーツ Lv5：回避5.2%／HP+870／最大HP上昇・防御−70%／サブ時每 5T 給敵隨機弱體 1 個</div>
 <ul><li>純後排，靠 AF 第三技能從後排丟弱體。</li></ul></div>
 </div>
 <h3>武器・召喚</h3>
@@ -360,7 +384,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <div class="c"><div class="ic">？</div><div><b>FC 是什麼</b><p>FC＝フェイタルチェイン（致命連鎖）。角色卡下方那條金色 FC 槽，靠奧義連鎖（チェインバースト）累積，滿了會寫「発動可能」，按下去全隊放一次合體技（光屬叫 フェイタルグロウ，固定 225 万傷害＋敵被ダメUP 30 回）。預兆寫「フェイタルチェイン1回」就是要你按它；按完歸 0，這套每回合約回 50%，所以<b>每隔一回合才能用一次</b>。</p></div></div>
 <div class="c"><div class="ic">⛨</div><div><b>連續 FC 預兆（最常翻車）</b><p>G50 以後的 浄土（ディスペル5＋FC1）可能連著出：上一回合剛按 FC，這回合槽只有 50%。對策順序：① 召喚 トリプルゼロ 裏（パラダイス・ロスト）直接中斷預兆（藍 T61 就是這樣）；② 000 也沒有就看能不能撐一回合不解（屏障還在、HP 滿），下回合 FC 回滿再解；③ DC 右（全體無效）是最後手段，盡量留給神撃。神撃區間 1 億／ディスペル6 都要 FC，所以 G100 前一回合不要把 FC 按掉。</p></div></div>
 <div class="c"><div class="ic">✚</div><div><b>開幕 hit 數提早打滿</b><p>TA 是機率，150hit 可能 T8 就滿，瑪琪拉還沒死。每回合看預兆剩餘 hit 數，比影片快就多開一個人的防禦（主角、ユニ 以外）；真的要微調用 マコラ4 脱兎之如 或 トリゼロ 的 hit 補。</p></div></div>
-<div class="c"><div class="ic">⚖</div><div><b>該死的沒死／不該死的太低</b><p>試練傷害是最大 HP 比例，活力煥然的回血又會被隨機「回復性能DOWN」影響。佐伊 T7 死不掉、瑪琪拉 T10 死不掉 → 那回合不要開他的防禦、不要補血；尤妮太低 → 多按一次 ユニ1 或用治癒藥水（影片 T6 就補了兩瓶）。根本解法是賽前調 HP（LB／覺醒類型／戒指）。</p></div></div>
+<div class="c"><div class="ic">⚖</div><div><b>該死的沒死／不該死的太低</b><p>試練傷害是最大 HP 的 10%，活力煥然的回血又會被隨機「回復性能DOWN」影響。佐伊 T7 死不掉 → 防禦開不開都沒差，只能少補一口：那回合不按 ユニ1（影片 T6 就沒按）；瑪琪拉 T10 死不掉 → 關她的防禦。尤妮太低 → 多按一次 ユニ1 或用治癒藥水（影片 T6 就補了兩瓶）。根本解法是賽前調最大 HP：死不掉就調高、提早死就調低（LB／覺醒類型／戒指），補血加成不要堆，見<a href="#hpctl">開幕控血對照</a>。</p></div></div>
 <div class="c"><div class="ic">◎</div><div><b>90% 撞歪</b><p>暴擊多時可能一回合從 92% 打到 88%，三連預兆的起點偏掉。91～92% 那回合只按攻擊、不開 ヨム 三連（影片 T16），讓 90% 在回合開頭乾淨觸發。</p></div></div>
 <div class="c"><div class="ic">♥</div><div><b>愛子之願 對不上拍</b><p>循環第 5 步本來就只有 6 層、只按一次 ヨム（影片紅 T37、藍 T36），那是正常節奏，下一回合直接攻撃。真的掉拍是該三連的回合不到 7 層 → 這回合只按一次 ヨム，下一回合 ユニ1 補層，之後把 シーズ 往後挪一回合。進 G100 前要湊到 9～10 層：HP 20% 以下就不要再用 シーズ，改按 ユニ1 存層。</p></div></div>
 <div class="c"><div class="ic">⚡</div><div><b>奧義沒打到門檻</b><p>800万×3、600万×N 靠主角與 ユニ 的奧義，暴擊沒出就差一點。當回合補救：FC、快速召喚 宙斯 各算一下；都沒有就吃下去，下一回合 活力煥然 補血。常態性打不到 800 万＝裝備問題（留言：改 神奥、加 破壊武器）。</p></div></div>
@@ -454,7 +478,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <section id="qa">
 <h2>留言精華 <small>作者 ibuki 的回覆，50 則留言整理</small></h2>
 <details><summary>開幕 150hit／奥義10 預兆常常提早一回合解掉？</summary><p>hit 太多。增加主人公與 ユニ 以外角色的 ガード；主人公與 ユニ 奧義的 hit 數固定，記下來每回微調；也可以多開 ガード 再用 マコラ4（脱兎之如）或 トリゼロ 補。</p></details>
-<details><summary>7T 時 ゾーイ 落不掉／提早落？</summary><p>試練期間的傷害是<b>最大 HP 比例</b>，與 ガード 無關，HP 越高越容易死。要落的角色調 LB／覺醒タイプ（留言者把 ゾーイ 防御覺醒→連撃、拿掉主人公「味方全体HP」LB 後就正常）。</p></details>
+<details><summary>7T 時 ゾーイ 落不掉／提早落？</summary><p>試練期間的傷害是<b>最大 HP 比例</b>，與 ガード 無關，HP 越高越容易死。落不掉＝最大HP 太低或補血太多，提早落＝最大HP 太高，用 LB／覺醒タイプ 調（留言者把 ゾーイ 防御覺醒→連撃、拿掉主人公「味方全体HP」LB 後就正常；這兩項都是降最大HP，也就是把陣亡往後挪）。數字見<a href="#hpctl">開幕控血對照</a>。</p></details>
 <details><summary>進神撃區間要準備什麼？</summary><p>理想：いとし子の願い 9～10 層、ヨムスボルグ 可用。進 G100 浄土那 T 若 コウ 奧義 buff 剩 7T 以上就不必再延長。HP 低於 20% 後 ユニ2 基本溫存；1 周目 ヴァジラ3（戌躍甘撒）用 2 次、2 周目 3 次（運好 4 次）。</p></details>
 <details><summary>いとし子 層數怎麼調？</summary><p>例：いとし子 6 用 ヨム 那 T 刻意多按 ユニ1，下一 T 按 ユニ2，再 2T 後用 7 層狀態 ヨム。影片青ルート 15T 有按 ユニ1 就是這個調整（也讓 ユニ4 提早 1T 起動）。</p></details>
 <details><summary>600万×10 用 DC左＋ゼウス 還是解不掉？</summary><p>代表主人公或 ユニ 的奧義沒到 600 万。道中 800万×3 能解的話神撃不可能不夠，先檢查 buff 是否斷掉（グランデ／フェアプリ 只在開頭召喚）。</p></details>
@@ -492,7 +516,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <details class="qs"><summary>連續 FC 預兆，FC 槽不是「発動可能」<span class="sg">G50 後・神撃</span></summary><div class="do"><ol><li>有 トリプルゼロ 裏（パラダイス・ロスト）→ 召喚，預兆直接中斷。</li><li>沒有 → 吃下去：NGA 建議有 AF 藍盾時只防禦 ヴァジラ（預兆帶「手」就全防）；沒藍盾全防（奧義天不全防）；防 ヴァジラ＋ユニ 不會觸發他化自在。16 hit 要中超過 12 才會死。</li><li>神撃中且上面都沒有 → DC 右（全體無效）保命。</li></ol><span class="ex">影片：<a href="#b61">藍 T61</a>（000 裏）・<a href="#r59">紅 T59</a>（正常按 FC）・<a href="#nga">NGA 三種防法後果</a></span></div></details>
 <details class="qs"><summary>快到 15% 時跳出「弱体15回」<span class="sg">17%～15%</span></summary><div class="do"><ol><li>保險加按 ヴァジラ1 腕白小犬，確保這個弱體預兆一定解掉。</li><li>原因：解失敗會讓敵帶著白盾（減傷）進神撃，第一輪就打不動。NGA 作者列為錯題本。</li></ol><span class="ex">來源：<a href="#nga">NGA 對照</a></span></div></details>
 <details class="qs"><summary>開幕 hit 數比影片快（150hit 快被打完）<span class="sg">T1～T9</span></summary><div class="do"><ol><li>主角、ユニ 以外再多開一個人的防禦。</li><li>算：主角與 ユニ 奧義的 hit 數固定，預兆剩餘 hit 比下回合會打的少就全開。</li><li>要細調用 マコラ4 脱兎之如 或 トリゼロ 補 hit。</li></ol><span class="ex">影片：<a href="#r4">紅 T4</a>～<a href="#r9">T9</a> 的防禦開法</span></div></details>
-<details class="qs"><summary>該死的角色沒死（佐伊 T7／瑪琪拉 T10 還活著）<span class="sg">T4～T11</span></summary><div class="do"><ol><li>那回合關掉他的防禦、不要補血，讓比例傷害打死。</li><li>還是不死＝HP 太高，這場先打完，賽後改 LB／覺醒類型（佐伊 防御→連撃、拿掉主角「味方全体HP」LB）。</li><li>反過來 ユニ 太低 → 多按一次 ユニ1 或治癒藥水（影片 T6 補兩瓶）。</li></ol><span class="ex">影片：<a href="#r6">紅 T6</a> 補藥・<a href="#r7">紅 T7</a> 佐伊落</span></div></details>
+<details class="qs"><summary>該死的角色沒死（佐伊 T7／瑪琪拉 T10 還活著）<span class="sg">T4～T11</span></summary><div class="do"><ol><li>佐伊：比例傷害和防禦無關，只能少補血。那回合不按 ユニ1，讓她吃滿一次 10%。</li><li>瑪琪拉：T10 關掉她的防禦，讓敵方特技打死。</li><li>還是不死＝最大 HP 太低或補血太多。T9 試練解除後比例傷害就停了，只能關防禦等敵方特技，接力全部往後延；賽後把最大 HP 調高（LB／覺醒類型）、拿掉補血加成。</li><li>反過來提早死（佐伊 T6 就倒）＝最大 HP 太高，賽後調低。</li><li>ユニ 太低 → 多按一次 ユニ1 或治癒藥水（影片 T6 補兩瓶）。</li></ol><span class="ex">影片：<a href="#r6">紅 T6</a> 補藥・<a href="#r7">紅 T7</a> 佐伊落・<a href="#hpctl">開幕控血對照</a></span></div></details>
 <details class="qs"><summary>快到 90%／暴擊可能一口氣跳過<span class="sg">91～92%</span></summary><div class="do"><ol><li>那回合只按攻擊，不開 ヨム 三連。</li><li>90% 在回合開頭觸發後，照 1 億 → 6 奧義 全員奧義解。</li></ol><span class="ex">影片：<a href="#r16">紅 T16</a>・<a href="#b16">藍 T16</a></span></div></details>
 <details class="qs"><summary>ヨム 亮了但愛子之願不到 7 層，把握今朝按不了<span class="sg">全程</span></summary><div class="do"><ol><li>這回合只按一次 ヨムスボルグ，照常攻擊。</li><li>剛好 6 層＝<a href="#loop6">6 回合循環</a>的第 5 步，正常節奏，下一回合直接攻擊。</li><li>不是第 5 步卻不到 7 層＝掉拍：下一回合 ユニ1 補層，把 シーズ 往後挪一回合即可，不用追。</li><li>HP 20% 以下改成存層：不用 シーズ，每回合 ユニ1，進 G100 前湊到 9～10。</li></ol><span class="ex">影片：<a href="#r37">紅 T37</a>・<a href="#b36">藍 T36</a>（只按一次 ヨム）・<a href="#b15">藍 T15</a>（刻意補層）</span></div></details>
 <details class="qs"><summary>800万×3／600万×N 奧義沒打到門檻<span class="sg">G50 後・神撃</span></summary><div class="do"><ol><li>當回合還有 FC → 先按 FC（算 225 万一段）。</li><li>快速召喚 宙斯 可用 → 召喚，CRITICAL 一下就是一段 ≥600 万。</li><li>都沒有 → 吃下去，下回合 ユニ1 補血；常態打不到 800 万是裝備問題。</li></ol><span class="ex">影片：<a href="#r65">紅 T65</a>（宙斯補一段）・<a href="#r71">紅 T71</a>（DC 左＋FC）</span></div></details>
