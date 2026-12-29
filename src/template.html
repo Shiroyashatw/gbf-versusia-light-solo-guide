@@ -710,7 +710,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
   applyTheme(theme);
   themeBtns.forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.themeSet; applyTheme(theme); try{localStorage.setItem('theme',theme);}catch(e){}}));
   // 底部兩個面板：一次只開一個，點面板外面就收起來
-  const pops=[...document.querySelectorAll('.jpbar details')];
+  const pops=[...document.querySelectorAll('.jpbar>details')];
   pops.forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) pops.forEach(o=>{ if(o!==d) o.open=false; }); }));
   document.addEventListener('click',e=>{ pops.forEach(d=>{ if(d.open&&!d.contains(e.target)) d.open=false; }); });
   function goHash(){
