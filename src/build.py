@@ -35,7 +35,7 @@ body = body.replace("<!--__GLOSSARY__-->", gl)
 body = body.replace('<div id="ledger" class="tl red" aria-live="polite"></div>', '<div id="ledger" class="tl red" aria-live="polite">' + SR.render_ledger(DATA["RED"], "red", tr_html) + '<h3 class="route-h" style="margin-top:40px">青路線（78 T）</h3>' + SR.render_ledger(DATA["BLUE"], "blue", tr_html) + "</div>")
 body = body.replace('<div id="codexbox"></div>', '<div id="codexbox">' + SR.render_codex(DATA["OMENS"], tr_html) + "</div>")
 assert "pband" in body and "ocard" in body
-d = "\n".join(open(os.path.join(W, f), encoding="utf-8").read() for f in ("turns_red.js", "turns_blue.js", "omens.js"))
+d = "\n".join(open(os.path.join(W, f), encoding="utf-8").read() for f in ("turns_red.js", "turns_blue.js", "omens.js", "now.js"))
 d = tr_html(d)
 out = head + '<div class="wrap">' + body + "<script>" + script.replace("/*__DATA__*/", d)
 p = None  # artifact 版本在 repo 中不輸出

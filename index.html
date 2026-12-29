@@ -161,6 +161,54 @@ input[type=search]{font:inherit;padding:8px 12px;border:1px solid var(--line);bo
   .turn{grid-template-columns:58px 1fr;gap:8px} .turn::before{left:28px} .tn{width:46px;height:46px;font-size:1rem}
   .hpbar{width:70px} .guard{margin-left:0}
 }
+/* now: in-battle cheat sheet (route → phase → omen row → keys) */
+.ntabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.ntabs button{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px 4px;font:inherit;cursor:pointer;line-height:1.25;box-shadow:var(--shadow);min-width:0}
+.ntabs button b{display:block;font-family:var(--display);font-size:1.08rem}
+.ntabs button>span{display:block;font-size:.72rem;color:var(--muted)}
+.ntabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.ntabs button[aria-pressed="true"]>span{color:#1a1200}
+.nsee{font-size:.9rem;color:var(--muted);margin:0 0 12px;max-width:none}
+.nloop{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);background:var(--surface);padding:10px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+.nloop h3{margin:0 0 2px;font-size:1.15rem}
+.nloop .nh{font-size:.82rem;color:var(--muted);margin:0 0 6px;max-width:none}
+.nl{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 14px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.nl .cond{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.88rem;font-weight:700}
+.nl .yo{padding:2px 9px;border-radius:8px;background:var(--gold);color:#1a1200;white-space:nowrap}
+.nl .yo.off{background:var(--surface2);color:var(--muted)}
+.nl .steps,.nrow .steps{margin:0}
+.nrow{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:8px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:8px 14px;align-items:start}
+.nrow .nw b{display:block;font-size:1rem;line-height:1.35;margin-bottom:3px}
+.nrow .nw .nd{font-size:.78rem;color:var(--muted);margin-right:8px}
+.nrow .nk{min-width:0}
+.nrow .ng{margin:8px 0 0;max-width:none} .nrow .ng .guard{margin-left:0}
+.nrow .tnote{margin:8px 0 0}
+.nex{font-size:.78rem;color:var(--muted);margin:6px 0 0;max-width:none} .nex a{white-space:nowrap} .nex.lst a{margin-right:8px}
+.steps .s-loop{background:var(--gold-soft);color:var(--gold-ink);border-left-color:var(--gold);font-weight:700}
+.ngrp{font-size:1.05rem;margin:16px 0 8px;color:var(--gold-ink)}
+.npick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 12px}
+.npick button{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:.86rem;font-weight:700;line-height:1.3;cursor:pointer;text-align:left;overflow-wrap:anywhere;min-width:0}
+.npick button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.npick .pg{grid-column:1/-1;font-size:.8rem;color:var(--muted);margin:4px 0 0;max-width:none}
+.ntips{margin:12px 0 8px;font-size:.9rem}
+.nnote{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px;margin-top:12px;font-size:.88rem}
+.nnote>summary{cursor:pointer;padding:10px 0;font-weight:700}
+.nnote p{margin:0 0 8px;max-width:none}
+.nnote .pw,.nturn .pw{margin:0 0 10px;font-size:.86rem;padding:6px 10px;border-radius:8px;background:var(--red-soft);color:var(--fg);max-width:none}
+.nnote .pw::before,.nturn .pw::before{content:"⚠ ";color:var(--red);font-weight:700}
+.nstep{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.nstep button{flex:none;min-width:46px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.nstep button[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.nturn{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.nturn .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.nturn .nt{font-family:var(--display);font-size:1.9rem;font-weight:700;line-height:1}
+.nturn .steps li{font-size:.98rem;padding:6px 12px}
+.nturn .pw{margin:10px 0 0}
+.nnav{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:10px}
+.nnav button{padding:13px 8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.nnav button.next{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.nnav button:disabled{opacity:.45;cursor:default}
+@media (max-width:720px){.nrow,.nl{grid-template-columns:minmax(0,1fr)}}
 /* qa */
 #qa details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px;box-shadow:var(--shadow)}
 #qa details summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
@@ -215,9 +263,15 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 </header>
 
 <nav class="top" aria-label="章節"><ul>
-  <li><a href="#overview">總覽</a></li><li><a href="#caution">注意事項</a></li><li><a href="#party">編成</a></li><li><a href="#codex">極媽特動</a></li>
+  <li><a href="#now">現在按什麼</a></li><li><a href="#overview">總覽</a></li><li><a href="#caution">注意事項</a></li><li><a href="#party">編成</a></li><li><a href="#codex">極媽特動</a></li>
   <li><a href="#turns">逐 T 操作</a></li><li><a href="#nga">NGA 對照</a></li><li><a href="#qa">留言精華</a></li><li><a href="#glossary">譯名</a></li><li><a href="#src">來源</a></li>
 </ul></nav>
+
+<section id="now">
+<h2>現在按什麼 <small>打的時候開這一區</small></h2>
+<p class="lede">選路線和階段。開幕照回合數一格一格按；之後看敵方血條下面跳出的預兆（白框），對到哪一列就照那一列由左按到右。按鍵都直接取自影片的逐 T 資料。</p>
+<div id="nowbox"><p class="lede">這一區需要 JavaScript。沒有的話請看<a href="#loop6">6 回合循環</a>與<a href="#turns">逐 T 操作</a>。</p></div>
+</section>
 
 <section id="overview">
 <h2>總覽 <small>這套在幹嘛</small></h2>
@@ -759,6 +813,92 @@ window.OMENS = [
  {g:"G100・<span class='tm' data-jp='神撃'>神擊</span>",r:"共通",n:"<span class='tm' data-jp='神撃'>神擊</span>：弱體效果15回",c:"弱體 15 個（2 周目 30）",e:"同上。",h:"<span class='tm' data-jp='ユニ'>尤妮</span>1 → <span class='tm' data-jp='ヨム'>尤姆斯堡</span> → 奧義弱體。2 周目 30 回：<span class='tm' data-jp='シーズ'>把握今朝</span> 給 <span class='tm' data-jp='ヴァジラ'>瓦姬拉</span> → <span class='tm'>腕白小犬</span>＋×2 ＋ <span class='tm' data-jp='砕鎧符'>碎鎧符</span>。",v:"解"}
 ];
 
+// 「現在按什麼」作戰小抄  ref／refs／ex 指向逐T資料的回合（r＝赤、b＝青），按鍵直接取自該回合，不另外抄寫。
+window.NOW = {
+loopHead: "循環",
+loopHint: "沒有預兆、或下面的列寫「＋ 循環」時，看兩個地方再按：主人公的 <span class='tm' data-jp='ヨムスボルグ'>尤姆斯堡</span> 亮不亮、<span class='tm' data-jp='ユニ'>尤妮</span> 身上 <span class='tm' data-jp='いとし子の願い'>愛子之願</span> 幾層。",
+loopOn: "<span class='tm' data-jp='ヨム'>尤姆斯堡</span> 亮",
+loopOff: "<span class='tm' data-jp='ヨム'>尤姆斯堡</span> 冷卻",
+loopLayer: "<span class='tm' data-jp='いとし子'>愛子之願</span>",
+loopChip: "循環",
+loopFoot: "層數的出處與對拍方法：",
+loop: [
+ [1, "7 層以上", "主2 <span class='tm' data-jp='ヨムスボルグ'>尤姆斯堡</span> → <span class='tm' data-jp='ユニ'>尤妮</span>2 <span class='tm' data-jp='シーズ'>把握今朝</span>（點主角）→ <span class='tm' data-jp='ヨムスボルグ'>尤姆斯堡</span> ×2 → 攻擊"],
+ [1, "6 層以下", "主2 <span class='tm' data-jp='ヨムスボルグ'>尤姆斯堡</span> → 攻擊"],
+ [0, "5 層以下", "<span class='tm' data-jp='ユニ'>尤妮</span>1 <span class='tm' data-jp='リヴァイタライズ'>活力煥然</span> → 攻擊"],
+ [0, "6 層以上", "攻擊"]
+],
+exNote: "影片：",
+otherNote: "另一條路線那次",
+killNote: "那回合直接把敵方打死，沒有解這一題。",
+noteHead: "這一段的注意事項與突發狀況",
+pickHead: "這回合的預兆是哪一個？點了就只顯示那一題。",
+pickAll: "全部顯示",
+nextTurn: "打完了，下一回合",
+nextTab: "T16 打完，換到「前半」",
+tabs: [
+ {id:"open", t:"開幕", s:"T1～T16", from:1, to:16,
+  see:"看遊戲畫面上的回合數，第幾回合就點第幾格，照卡片由左按到右。T12 以後敵方 HP 可能和影片差一點；預兆跳出「99,999,999傷害」（敵 HP 90%）就換到「前半」。"},
+ {id:"mid", t:"前半", s:"敵 HP 90%～51%", loop:1, ph:{red:[17,44], blue:[17,45]},
+  see:{red:"預兆上的數字對到哪一列，就是那一題。這一段的預兆全部照循環打，只有最後 51% 的大考要照抄。",
+       blue:"預兆上的數字對到哪一列，就是那一題。70% 的三題和 51% 的大考要照抄，其他預兆全部照循環打。"},
+  rows:{
+   red:[
+    {w:"99,999,999傷害", d:"90% 第 1 題・<span class='tm'>身光</span>", loop:1, v:"解", n:"奧義 ON，全員奧義就過。", ex:["r17"]},
+    {w:"奧義6回", d:"90% 第 2 題・<span class='tm' data-jp='輪廻'>輪迴</span>", loop:1, v:"解", n:"奧義 ON 直接打。", ex:["r18"]},
+    {w:"弱體效果10回", d:"CT <span class='tm'>身光</span>・敵 HP 80% 以前", loop:1, v:"解", ex:["r19","r21","r23"]},
+    {w:"<span class='tm' data-jp='ユニ'>尤妮</span>4 <span class='tm' data-jp='ポルタ・プラーナ'>平衡之啟</span>（整場一次）", d:"不是預兆。影片在 <span class='tm' data-jp='いとし子'>愛子之願</span> 滿 10 層、敵 HP 74% 那回合按", ref:"r26", n:"用掉 10 層 <span class='tm' data-jp='いとし子'>愛子之願</span>，之後連兩回合按 <span class='tm' data-jp='ユニ'>尤妮</span>1 接回循環。", ex:["r26","r27","r28"]},
+    {w:"50Hit＋弱體效果12回", d:"CT <span class='tm' data-jp='輪廻'>輪迴</span>・80% 以後", loop:1, v:"解", ex:["r28","r33","r35","r37"]},
+    {w:"奧義5回＋傷害技能3回", d:"CT <span class='tm'>天蓋</span>・80% 以後", loop:1, v:"不解", n:"放棄不解，靠 屏障 吃。屏障 不在就先召喚 <span class='tm' data-jp='ゼウス'>宙斯</span>。", ex:["r25","r30"]},
+    {w:"奧義5回", d:"70% 第 1 題・<span class='tm'>天蓋</span>", loop:1, v:"不解", n:"放棄不解，靠 屏障 吃。", ex:["r29"]},
+    {w:"技能12回＋30,000,000技能傷害＋30,000,000奧義傷害", b:"51% 大考：技能12回", d:"51% 大考・<span class='tm' data-jp='浄土'>淨土</span>，只出一次", ref:"r39", v:"解", n:"三個條件只湊「技能12回」，另外兩條直接吃。"}
+   ],
+   blue:[
+    {w:"99,999,999傷害", d:"90% 第 1 題・<span class='tm'>身光</span>", loop:1, v:"解", n:"奧義 ON，全員奧義就過。", ex:["b17"]},
+    {w:"奧義6回", d:"90% 第 2 題・<span class='tm' data-jp='輪廻'>輪迴</span>", loop:1, v:"解", n:"奧義 ON 直接打。", ex:["b18"]},
+    {w:"50Hit", d:"CT <span class='tm' data-jp='輪廻'>輪迴</span>・敵 HP 80% 以前", loop:1, v:"解", ex:["b19","b21","b23"]},
+    {w:"<span class='tm' data-jp='ユニ'>尤妮</span>4 <span class='tm' data-jp='ポルタ・プラーナ'>平衡之啟</span>（整場一次）", d:"不是預兆。影片在敵 HP 77% 那回合按", ref:"b25", n:"用掉 10 層 <span class='tm' data-jp='いとし子'>愛子之願</span>，之後連兩回合按 <span class='tm' data-jp='ユニ'>尤妮</span>1。", ex:["b25","b26","b27"]},
+    {w:"弱體效果15回＋TA（3回攻擊）4回", d:"CT <span class='tm'>身光</span>・80% 以後", loop:1, v:"不解", n:"不解，靠 屏障 與迴避承受。屏障 不在就先召喚 <span class='tm' data-jp='ゼウス'>宙斯</span>。", ex:["b25","b29","b33","b35","b37"]},
+    {w:"驅散5回＋200萬傷害7Hit", d:"CT <span class='tm'>無常</span>・80% 以後", loop:1, v:"不解", n:"不解，直接打。", ex:["b27","b39","b41"]},
+    {w:"技能6回", d:"70% 第 1 題・<span class='tm'>身光</span>", ref:"b30", v:"解", n:"要按滿 6 個技能，前一回合別把 <span class='tm' data-jp='ヨム'>尤姆斯堡</span>／<span class='tm' data-jp='トレハン'>寶藏尋獵</span> 按掉。"},
+    {w:"驅散5回＋攻擊行動5回", d:"70% 第 2 題・<span class='tm'>無常</span>", ref:"b31", v:"解"},
+    {w:"50Hit＋300萬傷害5Hit", d:"70% 第 3 題・<span class='tm' data-jp='黄泉'>黃泉</span>", ref:"b32", v:"解"},
+    {w:"技能12回＋30,000,000技能傷害＋30,000,000奧義傷害", b:"51% 大考：技能12回", d:"51% 大考・<span class='tm' data-jp='浄土'>淨土</span>，只出一次", ref:"b43", v:"解", n:"三個條件只湊「技能12回」，另外兩條直接吃。"}
+   ]},
+  foot:{red:"影片沒出現、所以這裡沒有的題目：90% 第 3 題（FC＋80 Hit）、70% 第 2・3 題。遇到的話條件寫在「極媽特動」。",
+        blue:"影片沒出現、所以這裡沒有的題目：90% 第 3 題（FC＋80 Hit）。另外 T16～T31 影片在調 <span class='tm' data-jp='いとし子'>愛子之願</span> 層數，有幾回合的按法和循環不同（例如 T20、T26 同一回合按 <span class='tm' data-jp='ユニ'>尤妮</span>1 和 <span class='tm' data-jp='ヨム'>尤姆斯堡</span>）；要一格不差照抄，請看逐 T 表。"}},
+ {id:"late", t:"後半", s:"51% 之後～G槽滿", loop:1, ph:{red:[45,62], blue:[46,67]},
+  see:"51% 的大考解完之後，到 G槽滿為止。紅藍路線這一段的預兆相同：每回合不是沒有預兆，就是下面三種之一。",
+  rows:[
+   {w:"驅散5回＋<span class='tm' data-jp='フェイタルチェイン'>致命連鎖</span>1回", d:"CT <span class='tm' data-jp='浄土'>淨土</span>", k:"FC", loop:1, v:"解", n:"驅散 靠奧義附帶。", ex:{red:["r43","r59"], blue:["b46","b53","b60","b64"]}},
+   {w:"驅散5回＋<span class='tm' data-jp='フェイタルチェイン'>致命連鎖</span>1回，但 FC 還沒好", b:"<span class='tm' data-jp='フェイタルチェイン'>致命連鎖</span>1回，但 FC 還沒好", d:"CT <span class='tm' data-jp='浄土'>淨土</span> 連續出現", ref:"b61", v:"中斷", n:"<span class='tm' data-jp='トリプルゼロ'>零零零（000）</span> 裏 會讓預兆直接消失。000 也用掉了就撐一回合等 FC。"},
+   {w:"800萬傷害3Hit＋弱體技能2回", d:"CT <span class='tm'>天蓋</span>", k:"主3 <span class='tm' data-jp='トレハンIII'>寶藏尋獵III</span> → 主4 <span class='tm' data-jp='トレハンII'>寶藏尋獵II</span>", loop:1, v:"解", n:"800 萬 ×3 靠主人公與 <span class='tm' data-jp='ユニ'>尤妮</span> 的奧義。", ex:{red:["r46","r49","r50","r53","r62"], blue:["b50","b55","b65"]}},
+   {w:"弱體效果15回＋300萬傷害8Hit", d:"CT <span class='tm'>無常</span>", k:"<span class='tm' data-jp='ロザミア'>蘿莎米婭</span> <span class='tm' data-jp='砕鎧符・肆重'>碎鎧符・肆重</span>＋（亮才按）", loop:1, v:"解／承受", n:"<span class='tm' data-jp='砕鎧符'>碎鎧符</span> 冷卻中就照循環直接打；影片多次沒解，下一回合沒有受傷。", ex:{red:["r45","r56","r58","r60"], blue:["b49","b58","b63","b66"]}}
+  ],
+  tips:[
+   "<b>敵方身上的 ○○天</b>：只看 手（四王天）和 腳（兜率天）。Lv1 → <span class='tm' data-jp='ヴァジラ'>瓦姬拉</span> 開 防禦 再打；Lv2 → 正常打，解掉後敵方破防一回合。其他三種不用管。這是 NGA 攻略的規則；影片畫面看不到天的名稱，ibuki 在這一段每條路線各有 5 個回合開 <span class='tm' data-jp='ヴァジラ'>瓦姬拉</span> 的 防禦。",
+   "<b>敵 HP 20% 以下</b>：紅路線 T60（20%）起不再按 <span class='tm' data-jp='シーズ'>把握今朝</span>，藍路線最後一次是 T65（19%）。目標是 G槽滿的時候 <span class='tm' data-jp='いとし子'>愛子之願</span> 9～10 層、<span class='tm' data-jp='ヨム'>尤姆斯堡</span> 亮著，進 <span class='tm' data-jp='神撃'>神擊</span> 時 FC 可用。"
+  ]},
+ {id:"shin", t:"<span class='tm' data-jp='神撃'>神擊</span>", s:"G槽滿之後", open:1, ph:{red:[63,73], blue:[68,78]},
+  see:"G槽滿之後先吃一發解不掉的 <span class='tm' data-jp='浄土'>淨土</span>，接著每回合一題、共十題，順序隨機。紅藍路線的題目相同：每一題上面是你選的路線那次的按法，下面小字是另一條路線那次。",
+  rows:[
+   {w:"<span class='tm' data-jp='浄土'>淨土</span>（沒有條件，解除不可）", b:"G槽剛滿：<span class='tm' data-jp='浄土'>淨土</span>（解除不可）", d:"G槽剛滿的那一回合", ref:{red:"r63", blue:"b68"}, v:"承受", n:"主人公／<span class='tm' data-jp='ユニ'>尤妮</span>／<span class='tm' data-jp='ヴァジラ'>瓦姬拉</span> 開 防禦，<span class='tm' data-jp='ロザミア'>蘿莎米婭</span> 不開，再按攻擊。"},
+   {grp:"第一輪：5 題"},
+   {w:"100,000,000傷害", refs:["r64","b71"], v:"解"},
+   {w:"600萬傷害5Hit", refs:["r65","b72"], v:"解"},
+   {w:"驅散6回", refs:["r66","b70"], v:"解"},
+   {w:"120Hit", refs:["r67","b69"], v:"解"},
+   {w:"弱體效果15回", refs:["r68","b73"], v:"解"},
+   {grp:"第二輪：數字翻倍的 5 題"},
+   {w:"弱體效果30回", refs:["r69","b78"], kill:"b78", v:"解"},
+   {w:"驅散12回", refs:["r70","b77"], v:"解"},
+   {w:"600萬傷害10Hit", refs:["r71","b76"], v:"解", n:"整場只有這一題用 DC：按左邊，條件減半。"},
+   {w:"200,000,000傷害", refs:["r72","b74"], v:"解"},
+   {w:"240Hit", refs:["r73","b75"], kill:"r73", v:"解"}
+  ]}
+]
+};
+
 (function(){
   const VID="https://www.youtube.com/watch?v=17x_Ffb-Orc&t=";
   const $=id=>document.getElementById(id);
@@ -868,8 +1008,82 @@ window.OMENS = [
     if(route!==want){route=want;render();}
     const el=document.getElementById(m[1]+m[2]); if(el){el.scrollIntoView({block:'center'});}
   }
+  // ── 現在按什麼（作戰小抄）：路線 → 階段 → 預兆 → 按鍵 ──
+  const nowbox=$('nowbox'), N=window.NOW;
+  let nroute='red', ntab='open', nturn=1; const npick={};
+  try{ const st=JSON.parse(localStorage.getItem('now')||'{}'); if(st.route==='blue')nroute='blue'; if(N.tabs.some(t=>t.id===st.tab))ntab=st.tab; if(st.turn>0)nturn=st.turn; }catch(e){}
+  const turnOf=id=>(id[0]==='r'?window.RED:window.BLUE).turns.find(t=>t[0]===+id.slice(1));
+  const byRoute=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x[nroute]:x;
+  const chips=(s,tail)=>'<ol class="steps">'+splitSteps(s||'').map(x=>'<li class="'+actor(x)+'">'+esc(x.trim())+'</li>').join('')+(tail||'')+'</ol>';
+  const guardHtml=gd=>{const g=guards(gd);return '<span class="guard" title="防禦 ON 的位置">防禦 '+[1,2,3,4].map(i=>'<i class="'+(g.includes(i)?'on':'')+'">'+(i===1?'主':i)+'</i>').join('')+'</span>';};
+  const tlink=(id,full)=>'<a href="#'+id+'">'+(full?(id[0]==='r'?'紅 ':'藍 '):'')+'T'+id.slice(1)+'</a>';
+  const noParen=s=>{let p; do{p=s; s=s.replace(/（[^（）]*）/g,'');}while(s!==p); return s;};
+  function loopHtml(){
+    return '<div class="nloop"><h3>'+N.loopHead+'</h3><p class="nh">'+N.loopHint+'</p>'+
+      N.loop.map(l=>'<div class="nl"><div class="cond"><span class="yo'+(l[0]?'':' off')+'">'+(l[0]?N.loopOn:N.loopOff)+'</span><span>'+N.loopLayer+' '+l[1]+'</span></div>'+chips(l[2])+'</div>').join('')+
+      '<p class="nex lst">'+N.loopFoot+'<a href="#loop6">6 回合循環</a></p></div>';
+  }
+  function rowHtml(r){
+    if(r.grp) return '<h3 class="ngrp">'+esc(r.grp)+'</h3>';
+    let ref=byRoute(r.ref), other=null;
+    if(r.refs){ const mine=r.refs.find(x=>x[0]===nroute[0]), oth=r.refs.find(x=>x[0]!==nroute[0]); if(mine===r.kill){ref=oth; other=mine;}else{ref=mine; other=oth;} }
+    const t=ref?turnOf(ref):null, keys=t?t[4]:(r.k||'');
+    let h='<div class="nrow"><div class="nw"><b>'+esc(r.w)+'</b>'+(r.d?'<span class="nd">'+esc(r.d)+'</span>':'')+(r.v?'<span class="v v-'+r.v+'">'+r.v+'</span>':'')+'</div><div class="nk">';
+    h+=chips(keys, r.loop?'<li class="s-loop">'+(keys?'＋ ':'')+N.loopChip+'</li>':'');
+    if(t&&guards(t[5]).length) h+='<p class="ng">'+guardHtml(t[5])+'</p>';
+    if(r.n) h+='<p class="tnote">'+esc(r.n)+'</p>';
+    if(other){ const o=turnOf(other); h+='<p class="nex">'+(other===r.kill? tlink(other,1)+' '+N.killNote : N.otherNote+'（'+tlink(other,1)+'）：'+esc(noParen(splitSteps(o[4]).map(x=>x.trim()).join(' → '))))+'</p>'; }
+    const ex=byRoute(r.ex)||(ref?[ref]:null);
+    if(ex) h+='<p class="nex lst">'+N.exNote+ex.map(x=>tlink(x,x[0]!==nroute[0])).join('')+'</p>';
+    return h+'</div></div>';
+  }
+  function renderNow(){
+    const tab=N.tabs.find(t=>t.id===ntab)||N.tabs[0], D=nroute==='red'?window.RED:window.BLUE;
+    let h='<div class="ctrl"><div class="seg" role="group" aria-label="路線"><button type="button" class="r" data-route="red" aria-pressed="'+(nroute==='red')+'">紅路線</button><button type="button" class="b" data-route="blue" aria-pressed="'+(nroute==='blue')+'">藍路線</button></div></div>'+
+      '<div class="ntabs" role="group" aria-label="階段">'+N.tabs.map(t=>'<button type="button" data-tab="'+t.id+'" aria-pressed="'+(t.id===tab.id)+'"><b>'+t.t+'</b><span>'+t.s+'</span></button>').join('')+'</div>'+
+      '<p class="nsee">'+esc(byRoute(tab.see))+'</p>';
+    if(tab.from){
+      nturn=Math.min(tab.to,Math.max(tab.from,nturn));
+      const t=D.turns.find(x=>x[0]===nturn), ph=D.phases.find(p=>nturn>=p[1]&&nturn<=p[2]), pw=((ph&&ph[3])||'').split('突發：')[1], k=omenKind(t[3]);
+      h+='<div class="nstep" role="group" aria-label="回合">';
+      for(let i=tab.from;i<=tab.to;i++) h+='<button type="button" data-turn="'+i+'"'+(i===nturn?' aria-current="true"':'')+'>T'+i+'</button>';
+      h+='</div><div class="nturn"><div class="top"><span class="nt num">T'+nturn+'</span>'+(k?'<span class="badge '+(k==='boss'?'violet':'gold')+'">⚠ '+esc(t[3])+'</span>':'<span class="badge gray">無預兆</span>')+guardHtml(t[5])+'</div>'+
+        chips(t[4])+(t[6]?'<p class="tnote">'+esc(t[6])+'</p>':'')+(pw?'<p class="pw">'+esc(pw.trim())+'</p>':'')+
+        '<p class="nex lst">'+N.exNote+tlink(nroute[0]+nturn,1)+'<a href="'+VID+t[1]+'s" target="_blank" rel="noopener">YouTube '+fmt(t[1])+'</a></p></div>'+
+        '<div class="nnav"><button type="button" data-go="-1"'+(nturn===tab.from?' disabled':'')+'>◀ 上一回合</button><button type="button" class="next" data-go="1">'+(nturn===tab.to?N.nextTab:N.nextTurn)+' ▶</button></div>';
+    }else{
+      const rows=byRoute(tab.rows), pk=npick[tab.id+nroute], one=rows[pk]&&!rows[pk].grp?rows[pk]:null;
+      h+='<div class="npick" role="group" aria-label="預兆"><p class="pg">'+N.pickHead+'</p><button type="button" data-pick="-1" aria-pressed="'+(!one)+'">'+N.pickAll+'</button>'+
+        rows.map((r,i)=>r.grp?'<p class="pg">'+esc(r.grp)+'</p>':'<button type="button" data-pick="'+i+'" aria-pressed="'+(r===one)+'">'+esc(r.b||r.w)+'</button>').join('')+'</div>';
+      if(one){ h+=rowHtml(one); if(tab.loop) h+=loopHtml(); }
+      else{ if(tab.loop) h+=loopHtml(); h+=rows.map(rowHtml).join(''); }
+      if(tab.tips) h+='<ul class="tight ntips">'+tab.tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+      const foot=byRoute(tab.foot); if(foot) h+='<p class="nsee">'+esc(foot)+'</p>';
+      const a=tab.ph[nroute][0], b=tab.ph[nroute][1];
+      h+='<details class="nnote"'+(tab.open?' open':'')+'><summary>'+N.noteHead+'</summary>'+D.phases.filter(p=>p[1]>=a&&p[2]<=b).map(p=>{const x=(p[3]||'').split('突發：'); return '<p><b>'+p[0]+'</b>：'+esc(x[0].trim())+'</p>'+(x[1]?'<p class="pw">'+esc(x[1].trim())+'</p>':'');}).join('')+'</details>';
+    }
+    nowbox.innerHTML=h;
+    const strip=nowbox.querySelector('.nstep'), cur=strip&&strip.querySelector('[aria-current]');
+    if(cur) strip.scrollLeft=cur.offsetLeft-strip.offsetLeft-(strip.clientWidth-cur.offsetWidth)/2;
+    try{localStorage.setItem('now',JSON.stringify({route:nroute,tab:ntab,turn:nturn}));}catch(e){}
+  }
+  nowbox.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b||!nowbox.contains(b)) return;
+    let sel='', top=false;
+    if(b.dataset.route){ nroute=b.dataset.route; route=nroute; render(); sel='[data-route="'+nroute+'"]'; }
+    else if(b.dataset.tab){ ntab=b.dataset.tab; sel='[data-tab="'+ntab+'"]'; }
+    else if(b.dataset.turn){ nturn=+b.dataset.turn; sel='[data-turn="'+nturn+'"]'; }
+    else if(b.dataset.pick){ npick[ntab+nroute]=+b.dataset.pick; sel='[data-pick="'+b.dataset.pick+'"]'; }
+    else if(b.dataset.go){
+      const tab=N.tabs.find(t=>t.id===ntab); nturn+=+b.dataset.go; sel='[data-go="'+b.dataset.go+'"]';
+      if(nturn>tab.to){ nturn=tab.to; ntab=N.tabs[1].id; sel='[data-tab="'+ntab+'"]'; top=true; }
+    }else return;
+    renderNow();
+    const f=nowbox.querySelector(sel+':not(:disabled)')||nowbox.querySelector('.nnav .next'); if(f) f.focus({preventScroll:true});
+    if(top) document.getElementById('now').scrollIntoView({block:'start'});
+  });
   try{ if(location.hash==='#blue'){route='blue';} }catch(e){}
-  renderCodex(); render(); goHash();
+  renderCodex(); render(); renderNow(); goHash();
   window.addEventListener('hashchange',goHash);
   // 速查面板裡的 T 連結：切路線 + 捲到該回合 + 關閉面板
   document.querySelectorAll('.quick a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);try{history.replaceState(null,'','#'+id);}catch(e2){} document.getElementById('quick').open=false; goHash();}));

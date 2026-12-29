@@ -157,6 +157,54 @@ input[type=search]{font:inherit;padding:8px 12px;border:1px solid var(--line);bo
   .turn{grid-template-columns:58px 1fr;gap:8px} .turn::before{left:28px} .tn{width:46px;height:46px;font-size:1rem}
   .hpbar{width:70px} .guard{margin-left:0}
 }
+/* now: in-battle cheat sheet (route → phase → omen row → keys) */
+.ntabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.ntabs button{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px 4px;font:inherit;cursor:pointer;line-height:1.25;box-shadow:var(--shadow);min-width:0}
+.ntabs button b{display:block;font-family:var(--display);font-size:1.08rem}
+.ntabs button>span{display:block;font-size:.72rem;color:var(--muted)}
+.ntabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.ntabs button[aria-pressed="true"]>span{color:#1a1200}
+.nsee{font-size:.9rem;color:var(--muted);margin:0 0 12px;max-width:none}
+.nloop{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);background:var(--surface);padding:10px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+.nloop h3{margin:0 0 2px;font-size:1.15rem}
+.nloop .nh{font-size:.82rem;color:var(--muted);margin:0 0 6px;max-width:none}
+.nl{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 14px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.nl .cond{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.88rem;font-weight:700}
+.nl .yo{padding:2px 9px;border-radius:8px;background:var(--gold);color:#1a1200;white-space:nowrap}
+.nl .yo.off{background:var(--surface2);color:var(--muted)}
+.nl .steps,.nrow .steps{margin:0}
+.nrow{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:8px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:8px 14px;align-items:start}
+.nrow .nw b{display:block;font-size:1rem;line-height:1.35;margin-bottom:3px}
+.nrow .nw .nd{font-size:.78rem;color:var(--muted);margin-right:8px}
+.nrow .nk{min-width:0}
+.nrow .ng{margin:8px 0 0;max-width:none} .nrow .ng .guard{margin-left:0}
+.nrow .tnote{margin:8px 0 0}
+.nex{font-size:.78rem;color:var(--muted);margin:6px 0 0;max-width:none} .nex a{white-space:nowrap} .nex.lst a{margin-right:8px}
+.steps .s-loop{background:var(--gold-soft);color:var(--gold-ink);border-left-color:var(--gold);font-weight:700}
+.ngrp{font-size:1.05rem;margin:16px 0 8px;color:var(--gold-ink)}
+.npick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 12px}
+.npick button{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:.86rem;font-weight:700;line-height:1.3;cursor:pointer;text-align:left;overflow-wrap:anywhere;min-width:0}
+.npick button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.npick .pg{grid-column:1/-1;font-size:.8rem;color:var(--muted);margin:4px 0 0;max-width:none}
+.ntips{margin:12px 0 8px;font-size:.9rem}
+.nnote{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px;margin-top:12px;font-size:.88rem}
+.nnote>summary{cursor:pointer;padding:10px 0;font-weight:700}
+.nnote p{margin:0 0 8px;max-width:none}
+.nnote .pw,.nturn .pw{margin:0 0 10px;font-size:.86rem;padding:6px 10px;border-radius:8px;background:var(--red-soft);color:var(--fg);max-width:none}
+.nnote .pw::before,.nturn .pw::before{content:"⚠ ";color:var(--red);font-weight:700}
+.nstep{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.nstep button{flex:none;min-width:46px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.nstep button[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.nturn{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.nturn .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.nturn .nt{font-family:var(--display);font-size:1.9rem;font-weight:700;line-height:1}
+.nturn .steps li{font-size:.98rem;padding:6px 12px}
+.nturn .pw{margin:10px 0 0}
+.nnav{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:10px}
+.nnav button{padding:13px 8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.nnav button.next{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.nnav button:disabled{opacity:.45;cursor:default}
+@media (max-width:720px){.nrow,.nl{grid-template-columns:minmax(0,1fr)}}
 /* qa */
 #qa details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px;box-shadow:var(--shadow)}
 #qa details summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
@@ -209,9 +257,15 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 </header>
 
 <nav class="top" aria-label="章節"><ul>
-  <li><a href="#overview">總覽</a></li><li><a href="#caution">注意事項</a></li><li><a href="#party">編成</a></li><li><a href="#codex">極媽特動</a></li>
+  <li><a href="#now">現在按什麼</a></li><li><a href="#overview">總覽</a></li><li><a href="#caution">注意事項</a></li><li><a href="#party">編成</a></li><li><a href="#codex">極媽特動</a></li>
   <li><a href="#turns">逐 T 操作</a></li><li><a href="#nga">NGA 對照</a></li><li><a href="#qa">留言精華</a></li><li><a href="#glossary">譯名</a></li><li><a href="#src">來源</a></li>
 </ul></nav>
+
+<section id="now">
+<h2>現在按什麼 <small>打的時候開這一區</small></h2>
+<p class="lede">選路線和階段。開幕照回合數一格一格按；之後看敵方血條下面跳出的預兆（白框），對到哪一列就照那一列由左按到右。按鍵都直接取自影片的逐 T 資料。</p>
+<div id="nowbox"><p class="lede">這一區需要 JavaScript。沒有的話請看<a href="#loop6">6 回合循環</a>與<a href="#turns">逐 T 操作</a>。</p></div>
+</section>
 
 <section id="overview">
 <h2>總覽 <small>這套在幹嘛</small></h2>
@@ -638,8 +692,82 @@ footer{margin-top:44px;color:var(--muted);font-size:.82rem;border-top:1px solid 
     if(route!==want){route=want;render();}
     const el=document.getElementById(m[1]+m[2]); if(el){el.scrollIntoView({block:'center'});}
   }
+  // ── 現在按什麼（作戰小抄）：路線 → 階段 → 預兆 → 按鍵 ──
+  const nowbox=$('nowbox'), N=window.NOW;
+  let nroute='red', ntab='open', nturn=1; const npick={};
+  try{ const st=JSON.parse(localStorage.getItem('now')||'{}'); if(st.route==='blue')nroute='blue'; if(N.tabs.some(t=>t.id===st.tab))ntab=st.tab; if(st.turn>0)nturn=st.turn; }catch(e){}
+  const turnOf=id=>(id[0]==='r'?window.RED:window.BLUE).turns.find(t=>t[0]===+id.slice(1));
+  const byRoute=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x[nroute]:x;
+  const chips=(s,tail)=>'<ol class="steps">'+splitSteps(s||'').map(x=>'<li class="'+actor(x)+'">'+esc(x.trim())+'</li>').join('')+(tail||'')+'</ol>';
+  const guardHtml=gd=>{const g=guards(gd);return '<span class="guard" title="防禦 ON 的位置">防禦 '+[1,2,3,4].map(i=>'<i class="'+(g.includes(i)?'on':'')+'">'+(i===1?'主':i)+'</i>').join('')+'</span>';};
+  const tlink=(id,full)=>'<a href="#'+id+'">'+(full?(id[0]==='r'?'紅 ':'藍 '):'')+'T'+id.slice(1)+'</a>';
+  const noParen=s=>{let p; do{p=s; s=s.replace(/（[^（）]*）/g,'');}while(s!==p); return s;};
+  function loopHtml(){
+    return '<div class="nloop"><h3>'+N.loopHead+'</h3><p class="nh">'+N.loopHint+'</p>'+
+      N.loop.map(l=>'<div class="nl"><div class="cond"><span class="yo'+(l[0]?'':' off')+'">'+(l[0]?N.loopOn:N.loopOff)+'</span><span>'+N.loopLayer+' '+l[1]+'</span></div>'+chips(l[2])+'</div>').join('')+
+      '<p class="nex lst">'+N.loopFoot+'<a href="#loop6">6 回合循環</a></p></div>';
+  }
+  function rowHtml(r){
+    if(r.grp) return '<h3 class="ngrp">'+esc(r.grp)+'</h3>';
+    let ref=byRoute(r.ref), other=null;
+    if(r.refs){ const mine=r.refs.find(x=>x[0]===nroute[0]), oth=r.refs.find(x=>x[0]!==nroute[0]); if(mine===r.kill){ref=oth; other=mine;}else{ref=mine; other=oth;} }
+    const t=ref?turnOf(ref):null, keys=t?t[4]:(r.k||'');
+    let h='<div class="nrow"><div class="nw"><b>'+esc(r.w)+'</b>'+(r.d?'<span class="nd">'+esc(r.d)+'</span>':'')+(r.v?'<span class="v v-'+r.v+'">'+r.v+'</span>':'')+'</div><div class="nk">';
+    h+=chips(keys, r.loop?'<li class="s-loop">'+(keys?'＋ ':'')+N.loopChip+'</li>':'');
+    if(t&&guards(t[5]).length) h+='<p class="ng">'+guardHtml(t[5])+'</p>';
+    if(r.n) h+='<p class="tnote">'+esc(r.n)+'</p>';
+    if(other){ const o=turnOf(other); h+='<p class="nex">'+(other===r.kill? tlink(other,1)+' '+N.killNote : N.otherNote+'（'+tlink(other,1)+'）：'+esc(noParen(splitSteps(o[4]).map(x=>x.trim()).join(' → '))))+'</p>'; }
+    const ex=byRoute(r.ex)||(ref?[ref]:null);
+    if(ex) h+='<p class="nex lst">'+N.exNote+ex.map(x=>tlink(x,x[0]!==nroute[0])).join('')+'</p>';
+    return h+'</div></div>';
+  }
+  function renderNow(){
+    const tab=N.tabs.find(t=>t.id===ntab)||N.tabs[0], D=nroute==='red'?window.RED:window.BLUE;
+    let h='<div class="ctrl"><div class="seg" role="group" aria-label="路線"><button type="button" class="r" data-route="red" aria-pressed="'+(nroute==='red')+'">紅路線</button><button type="button" class="b" data-route="blue" aria-pressed="'+(nroute==='blue')+'">藍路線</button></div></div>'+
+      '<div class="ntabs" role="group" aria-label="階段">'+N.tabs.map(t=>'<button type="button" data-tab="'+t.id+'" aria-pressed="'+(t.id===tab.id)+'"><b>'+t.t+'</b><span>'+t.s+'</span></button>').join('')+'</div>'+
+      '<p class="nsee">'+esc(byRoute(tab.see))+'</p>';
+    if(tab.from){
+      nturn=Math.min(tab.to,Math.max(tab.from,nturn));
+      const t=D.turns.find(x=>x[0]===nturn), ph=D.phases.find(p=>nturn>=p[1]&&nturn<=p[2]), pw=((ph&&ph[3])||'').split('突發：')[1], k=omenKind(t[3]);
+      h+='<div class="nstep" role="group" aria-label="回合">';
+      for(let i=tab.from;i<=tab.to;i++) h+='<button type="button" data-turn="'+i+'"'+(i===nturn?' aria-current="true"':'')+'>T'+i+'</button>';
+      h+='</div><div class="nturn"><div class="top"><span class="nt num">T'+nturn+'</span>'+(k?'<span class="badge '+(k==='boss'?'violet':'gold')+'">⚠ '+esc(t[3])+'</span>':'<span class="badge gray">無預兆</span>')+guardHtml(t[5])+'</div>'+
+        chips(t[4])+(t[6]?'<p class="tnote">'+esc(t[6])+'</p>':'')+(pw?'<p class="pw">'+esc(pw.trim())+'</p>':'')+
+        '<p class="nex lst">'+N.exNote+tlink(nroute[0]+nturn,1)+'<a href="'+VID+t[1]+'s" target="_blank" rel="noopener">YouTube '+fmt(t[1])+'</a></p></div>'+
+        '<div class="nnav"><button type="button" data-go="-1"'+(nturn===tab.from?' disabled':'')+'>◀ 上一回合</button><button type="button" class="next" data-go="1">'+(nturn===tab.to?N.nextTab:N.nextTurn)+' ▶</button></div>';
+    }else{
+      const rows=byRoute(tab.rows), pk=npick[tab.id+nroute], one=rows[pk]&&!rows[pk].grp?rows[pk]:null;
+      h+='<div class="npick" role="group" aria-label="預兆"><p class="pg">'+N.pickHead+'</p><button type="button" data-pick="-1" aria-pressed="'+(!one)+'">'+N.pickAll+'</button>'+
+        rows.map((r,i)=>r.grp?'<p class="pg">'+esc(r.grp)+'</p>':'<button type="button" data-pick="'+i+'" aria-pressed="'+(r===one)+'">'+esc(r.b||r.w)+'</button>').join('')+'</div>';
+      if(one){ h+=rowHtml(one); if(tab.loop) h+=loopHtml(); }
+      else{ if(tab.loop) h+=loopHtml(); h+=rows.map(rowHtml).join(''); }
+      if(tab.tips) h+='<ul class="tight ntips">'+tab.tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+      const foot=byRoute(tab.foot); if(foot) h+='<p class="nsee">'+esc(foot)+'</p>';
+      const a=tab.ph[nroute][0], b=tab.ph[nroute][1];
+      h+='<details class="nnote"'+(tab.open?' open':'')+'><summary>'+N.noteHead+'</summary>'+D.phases.filter(p=>p[1]>=a&&p[2]<=b).map(p=>{const x=(p[3]||'').split('突發：'); return '<p><b>'+p[0]+'</b>：'+esc(x[0].trim())+'</p>'+(x[1]?'<p class="pw">'+esc(x[1].trim())+'</p>':'');}).join('')+'</details>';
+    }
+    nowbox.innerHTML=h;
+    const strip=nowbox.querySelector('.nstep'), cur=strip&&strip.querySelector('[aria-current]');
+    if(cur) strip.scrollLeft=cur.offsetLeft-strip.offsetLeft-(strip.clientWidth-cur.offsetWidth)/2;
+    try{localStorage.setItem('now',JSON.stringify({route:nroute,tab:ntab,turn:nturn}));}catch(e){}
+  }
+  nowbox.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b||!nowbox.contains(b)) return;
+    let sel='', top=false;
+    if(b.dataset.route){ nroute=b.dataset.route; route=nroute; render(); sel='[data-route="'+nroute+'"]'; }
+    else if(b.dataset.tab){ ntab=b.dataset.tab; sel='[data-tab="'+ntab+'"]'; }
+    else if(b.dataset.turn){ nturn=+b.dataset.turn; sel='[data-turn="'+nturn+'"]'; }
+    else if(b.dataset.pick){ npick[ntab+nroute]=+b.dataset.pick; sel='[data-pick="'+b.dataset.pick+'"]'; }
+    else if(b.dataset.go){
+      const tab=N.tabs.find(t=>t.id===ntab); nturn+=+b.dataset.go; sel='[data-go="'+b.dataset.go+'"]';
+      if(nturn>tab.to){ nturn=tab.to; ntab=N.tabs[1].id; sel='[data-tab="'+ntab+'"]'; top=true; }
+    }else return;
+    renderNow();
+    const f=nowbox.querySelector(sel+':not(:disabled)')||nowbox.querySelector('.nnav .next'); if(f) f.focus({preventScroll:true});
+    if(top) document.getElementById('now').scrollIntoView({block:'start'});
+  });
   try{ if(location.hash==='#blue'){route='blue';} }catch(e){}
-  renderCodex(); render(); goHash();
+  renderCodex(); render(); renderNow(); goHash();
   window.addEventListener('hashchange',goHash);
   // 速查面板裡的 T 連結：切路線 + 捲到該回合 + 關閉面板
   document.querySelectorAll('.quick a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);try{history.replaceState(null,'','#'+id);}catch(e2){} document.getElementById('quick').open=false; goHash();}));
